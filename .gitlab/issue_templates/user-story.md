@@ -1,5 +1,3 @@
-# Als [wie] wil ik [wat] zodat ik [waarom].
-
 ## Ingangsvoorwaarden:
 
 - [ ]
