@@ -1,0 +1,29 @@
+.button {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    bottom: 20px;
+    left: 20px;
+    background-color: rgba(77, 40, 40, 0);
+    transition-duration: 0.35s;
+}
+
+.button:hover {
+    background-color: rgba(255, 0, 0, 0);
+    scale: 1.1 1.1;
+}
+
+.AmmoCounter {
+    left: initial;
+    top: initial;
+    right: initial;
+    bottom: initial;
+    justify-content: center;
+    align-self: flex-start;
+    align-items: center;
+    font-size: 75px;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-center;
+    -unity-font: url("project://database/Assets/Fonts/BlackBoard.ttf?fileID=12800000&guid=7e773e97488ecff4290b497adf4c6ccd&type=3#BlackBoard");
+    -unity-font-definition: initial;
+}

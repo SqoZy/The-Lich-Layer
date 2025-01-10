@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/StartScreenStyle.uss?fileID=7433441132597879392&amp;guid=7dcc66c9e57a32a4886b8edfeb19511b&amp;type=3#StartScreenStyle" />
+    <ui:VisualElement name="Container" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Sprites/MainMenuBackground.jpeg?fileID=2800000&amp;guid=0e46ebe79a329b14dbdb93e20420cfcc&amp;type=3#MainMenuBackground&quot;);">
+        <ui:VisualElement name="TextContainer" class="mainMenu" style="flex-direction: column; flex-wrap: wrap; margin-left: 21px;">
+            <ui:Label tabindex="-1" text="Main Menu" parse-escape-sequences="true" display-tooltip-when-elided="true" name="MainMenu" class="header mainMenu" style="width: auto;" />
+            <ui:Label tabindex="-1" text="Lich`s lair" parse-escape-sequences="true" display-tooltip-when-elided="true" name="GameName" class="header mainMenu" style="width: auto;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="GapElement" style="flex-grow: 1; height: auto; max-height: 52%;" />
+        <ui:VisualElement name="ButtonContainer">
+            <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="PlayButton" class="button" style="background-image: url(&quot;project://database/Assets/Sprites/Buttons/Play%20Button.png?fileID=2800000&amp;guid=6c47efdcac4ebaa4199f2063e25943d2&amp;type=3#Play Button&quot;);" />
+            <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="SettingsButton" class="button" style="background-image: url(&quot;project://database/Assets/Sprites/Buttons/Settings%20Button.png?fileID=2800000&amp;guid=4de521416b5d84442895cc0fbcafb6e6&amp;type=3#Settings Button&quot;);" />
+            <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="ExitGame" class="button" style="background-image: url(&quot;project://database/Assets/Sprites/Buttons/Exit%20Button.png?fileID=2800000&amp;guid=afb0414c97b9c8c45982f28db2d63014&amp;type=3#Exit Button&quot;);" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

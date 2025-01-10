@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/StartScreenStyle.uss?fileID=7433441132597879392&amp;guid=7dcc66c9e57a32a4886b8edfeb19511b&amp;type=3#StartScreenStyle" />
+    <ui:VisualElement name="Container" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Sprites/MainMenuBackground.jpeg?fileID=2800000&amp;guid=0e46ebe79a329b14dbdb93e20420cfcc&amp;type=3#MainMenuBackground&quot;);">
+        <ui:Label tabindex="-1" text="Game END" parse-escape-sequences="true" display-tooltip-when-elided="true" class="header" style="margin-left: 26px; align-self: center; font-size: 75px;" />
+        <ui:VisualElement style="flex-grow: 1; height: auto; max-height: 60%;" />
+        <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="ContinueButton" class="button" style="background-image: url(&quot;project://database/Assets/Sprites/Buttons/Continue%20Button.png?fileID=2800000&amp;guid=62627e6ec80050e4d86c4e6a06a9d36a&amp;type=3#Continue Button&quot;); align-self: center; width: 20%; height: 13%;" />
+    </ui:VisualElement>
+</ui:UXML>
