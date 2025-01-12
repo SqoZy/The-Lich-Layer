@@ -2536,6 +2536,22 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 498902410}
     - target: {fileID: 5974510306823691044, guid: 70f49878e97d7ee459982bf6977ecf9c, type: 3}
+      propertyPath: initialShots
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5974510306823691044, guid: 70f49878e97d7ee459982bf6977ecf9c, type: 3}
+      propertyPath: maxRecoilTime
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5974510306823691044, guid: 70f49878e97d7ee459982bf6977ecf9c, type: 3}
+      propertyPath: recoilAmountX
+      value: 4.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5974510306823691044, guid: 70f49878e97d7ee459982bf6977ecf9c, type: 3}
+      propertyPath: recoilAmountY
+      value: 4.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5974510306823691044, guid: 70f49878e97d7ee459982bf6977ecf9c, type: 3}
       propertyPath: hitmarkerController
       value: 
       objectReference: {fileID: 0}
