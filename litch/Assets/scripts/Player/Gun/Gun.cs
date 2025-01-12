@@ -22,6 +22,8 @@ public class Gun : MonoBehaviour
     private const float oneSecond = 1f; // The amount of seconds in a second
     private const float minute = 60f; // The amount of seconds in a minute
     private bool isGunReady;
+    private int checkIfShootPressed;
+    private bool isShooting;
 
     private void Awake()
     {
@@ -125,28 +127,57 @@ public class Gun : MonoBehaviour
     private bool CanShoot() => isGunReady && gunData.currentAmmo > 0 && !gunData.reloading && timeSinceLastShot >= oneSecond / (gunData.fireRate / minute); // Method for checking if the gun can shoot and checking the fire rate of the gun
     private void Shoot() // Method for shooting the gun
     {
+        if (checkIfShootPressed == 2)
+        {
+            checkIfShootPressed = 0;
+            isShooting = false;
+            return;
+        }
         if (CanShoot()) // If the gun can shoot
         {
-            GunShotEffects(); // Call the OnGunShot method
-
-            if (Physics.Raycast(cam.position, cam.forward, out RaycastHit hitInfo, gunData.maxDistance)) // If the raycast hits something
+            checkIfShootPressed++;
+            isShooting = true;
+            if (checkIfShootPressed == 1 && gunData.semiAutomatic)
             {
-                if (hitInfo.transform.CompareTag("Mob"))
-                {
-                    hitInfo.transform.GetComponent<MobManager>().TakeDamage(gunData.damage);
-                    hitmarkerController.ShowHitmarker();
-                }
-                if (hitInfo.transform.CompareTag("Boss"))
-                {
-                    bossController.TakeDamage(10);
-                    hitmarkerController.ShowHitmarker();
-                }
+                StartCoroutine(ShootContinuously());
             }
-            gunData.currentAmmo--; // Subtract 1 from the current ammo
-            gunUI.UpdateAmmoCounter(gunData.currentAmmo, gunData.totalAmmo); // Update the ammo counter
-            gunUI.AnimateGunUI(gunUI.ammoCounter, 75f, 85f, 0.5f, 1f); // Animate the font size of the ammo counter
-            timeSinceLastShot = 0; // Reset the time since the last shot
+            else if (!gunData.semiAutomatic)
+            {
+                CreateBullet(); // Call the CreateBullet method
+            }
         }
+    }
+
+    private IEnumerator ShootContinuously()
+    {
+        while (isShooting)
+        {
+            CreateBullet();
+            yield return new WaitForSeconds(oneSecond / (gunData.fireRate / minute));
+        }
+    }
+
+    private void CreateBullet()
+    {
+        GunShotEffects(); // Call the OnGunShot method
+
+        if (Physics.Raycast(cam.position, cam.forward, out RaycastHit hitInfo, gunData.maxDistance)) // If the raycast hits something
+        {
+            if (hitInfo.transform.CompareTag("Mob"))
+            {
+                hitInfo.transform.GetComponent<MobManager>().TakeDamage(gunData.damage);
+                hitmarkerController.ShowHitmarker();
+            }
+            if (hitInfo.transform.CompareTag("Boss"))
+            {
+                bossController.TakeDamage(10);
+                hitmarkerController.ShowHitmarker();
+            }
+        }
+        gunData.currentAmmo--; // Subtract 1 from the current ammo
+        gunUI.UpdateAmmoCounter(gunData.currentAmmo, gunData.totalAmmo); // Update the ammo counter
+        gunUI.AnimateGunUI(gunUI.ammoCounter, 75f, 85f, 0.5f, 1f); // Animate the font size of the ammo counter
+        timeSinceLastShot = 0; // Reset the time since the last shot
     }
 
     private void GunShotEffects() // Method for when the gun is shot, these are the side effects
