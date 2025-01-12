@@ -36,17 +36,13 @@ public class WeaponSwitching : MonoBehaviour
         weapons = new Transform[transform.childCount];
 
         for (int i = 0; i < transform.childCount; i++)
-        {
             weapons[i] = transform.GetChild(i);
-        }
     }
 
     private void Select(int weaponIndex)
     {
         for (int i = 0; i < weapons.Length; i++)
-        {
             weapons[i].gameObject.SetActive(i == weaponIndex);
-        }
         StartCoroutine(SwitchDelay());
     }
 

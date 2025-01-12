@@ -173,17 +173,6 @@
                 },
                 {
                     "name": "",
-                    "id": "963353b9-e784-4fa4-8983-fba1a0545579",
-                    "path": "<Keyboard>/3",
-                    "interactions": "",
-                    "processors": "Scale(factor=3)",
-                    "groups": "",
-                    "action": "SwitchWeapon",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "de0b79d7-c7bc-40d7-8043-0766cd11b60f",
                     "path": "<Keyboard>/shift",
                     "interactions": "",

@@ -127,24 +127,19 @@ public class Gun : MonoBehaviour
     private bool CanShoot() => isGunReady && gunData.currentAmmo > 0 && !gunData.reloading && timeSinceLastShot >= oneSecond / (gunData.fireRate / minute); // Method for checking if the gun can shoot and checking the fire rate of the gun
     private void Shoot() // Method for shooting the gun
     {
+        checkIfShootPressed++;
         if (checkIfShootPressed == 2)
         {
             checkIfShootPressed = 0;
             isShooting = false;
             return;
         }
+
         if (CanShoot()) // If the gun can shoot
         {
-            checkIfShootPressed++;
             isShooting = true;
-            if (checkIfShootPressed == 1 && gunData.semiAutomatic)
-            {
-                StartCoroutine(ShootContinuously());
-            }
-            else if (!gunData.semiAutomatic)
-            {
-                CreateBullet(); // Call the CreateBullet method
-            }
+            if (checkIfShootPressed == 1 && gunData.semiAutomatic) StartCoroutine(ShootContinuously()); // If the gun is semi automatic
+            else if (!gunData.semiAutomatic) CreateBullet(); //not semi automatic
         }
     }
 
