@@ -125,7 +125,7 @@ public class Gun : MonoBehaviour
     }
 
     private bool CanShoot() => isGunReady && gunData.currentAmmo > 0 && !gunData.reloading && timeSinceLastShot >= oneSecond / (gunData.fireRate / minute); // Method for checking if the gun can shoot and checking the fire rate of the gun
-    private void Shoot() // Method for shooting the gun
+    private void Shoot()
     {
         checkIfShootPressed++;
         if (checkIfShootPressed == 2)
@@ -154,9 +154,9 @@ public class Gun : MonoBehaviour
 
     private void CreateBullet()
     {
-        GunShotEffects(); // Call the OnGunShot method
+        GunShotEffects();
 
-        if (Physics.Raycast(cam.position, cam.forward, out RaycastHit hitInfo, gunData.maxDistance)) // If the raycast hits something
+        if (Physics.Raycast(cam.position, cam.forward, out RaycastHit hitInfo, gunData.maxDistance))
         {
             if (hitInfo.transform.CompareTag("Mob"))
             {
