@@ -42,12 +42,6 @@ public class PlayerController : MonoBehaviour
     private bool canDash;
     private bool isDashing;
 
-    [Header("TakeDamage")]
-    [SerializeField] private Material bloodMaterial;
-    [SerializeField] private Material invisibleMaterial;
-    [SerializeField] private GameObject bloodFilter;
-    private Material bloodFilterMaterial;
-
     [Header("Misc")]
     [SerializeField] private Rigidbody playerRigidbody;
     [SerializeField] private Transform orientation;
@@ -81,8 +75,6 @@ public class PlayerController : MonoBehaviour
         healthManager = FindObjectOfType<HealthManager>();
 
         boss = GameObject.Find("Boss").GetComponent<BossController>();
-
-        bloodFilter.SetActive(false);
     }
 
     private void Update()
@@ -103,8 +95,6 @@ public class PlayerController : MonoBehaviour
         {
             curHealth -= damage;
             healthManager.TakeDamage(true, damage);
-            StopCoroutine(FlashRed());
-            StartCoroutine(FlashRed());
         }
         else
         {
@@ -112,13 +102,6 @@ public class PlayerController : MonoBehaviour
             Cursor.visible = true;
             Cursor.lockState = CursorLockMode.None;
         }
-    }
-
-    private IEnumerator FlashRed()
-    {
-        bloodFilter.SetActive(true);
-        yield return new WaitForSeconds(1f);
-        bloodFilter.SetActive(false);
     }
 
     private bool IsGrounded()
