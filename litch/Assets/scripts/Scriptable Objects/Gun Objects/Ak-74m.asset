@@ -10,16 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2cd0cce542c923c46a96eff3efe00463, type: 3}
-  m_Name: Smg
+  m_Name: Ak-74m
   m_EditorClassIdentifier: 
-  name: Smg
-  damage: 10
-  maxDistance: 100
-  fireRate: 500
+  name: Ak-74m
+  damage: 20
+  maxDistance: 200
+  fireRate: 1000
   drawTime: 0.65
-  currentAmmo: 25
-  magSize: 25
+  semiAutomatic: 1
+  currentAmmo: 15
+  magSize: 30
   totalAmmo: 90
-  startingAmmo: 75
-  reloadTime: 4.4
+  startingAmmo: 90
+  reloadTime: 3.5
   reloading: 0

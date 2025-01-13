@@ -305,6 +305,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mouseSensitivity: 500
   playerBody: {fileID: 5525377262735721825}
+  wantedCameraXRotation: 0
+  wantedCameraYRotation: 0
 --- !u!1 &5216232019004811184
 GameObject:
   m_ObjectHideFlags: 0
@@ -875,6 +877,22 @@ PrefabInstance:
       propertyPath: cam
       value: 
       objectReference: {fileID: 7715289497019957728}
+    - target: {fileID: 5855453031216143689, guid: 05c81c2d931255541a627ed7f3473054, type: 3}
+      propertyPath: initialShots
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5855453031216143689, guid: 05c81c2d931255541a627ed7f3473054, type: 3}
+      propertyPath: maxRecoilTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5855453031216143689, guid: 05c81c2d931255541a627ed7f3473054, type: 3}
+      propertyPath: recoilAmountX
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5855453031216143689, guid: 05c81c2d931255541a627ed7f3473054, type: 3}
+      propertyPath: recoilAmountY
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 9136955641414812456, guid: 05c81c2d931255541a627ed7f3473054, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.092
