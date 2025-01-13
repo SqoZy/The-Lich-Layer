@@ -11,6 +11,7 @@ public class GunData : ScriptableObject
     public float maxDistance; // The maximum distance that the gun can shoot
     public float fireRate; // The fire rate of the gun
     public float drawTime; // The time it takes to draw the gun
+    public bool semiAutomatic;
     [Header("Reloading")]
     public int currentAmmo; // The current ammo in the gun
     public int magSize; // The magazine size of the gun
