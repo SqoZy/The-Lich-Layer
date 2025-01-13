@@ -14,6 +14,15 @@ public class Gun : MonoBehaviour
     [SerializeField] private GameObject muzzleLight; // The light that flashes when the gun is shot
     [SerializeField] private Animator gunAnimator; // The animator for the gun
     [SerializeField] private GunSound gunSounds; // The GunSound component
+    [Header("Recoil")]
+    [SerializeField][Range(0, 7f)] private float recoilAmountY;
+    [SerializeField][Range(0, 7f)] private float recoilAmountX;
+    [SerializeField][Range(0, 10f)] private float maxRecoilTime;
+    [SerializeField][Range(0, 5f)] private int initialShots;
+    private float currentRecoilYPos;
+    private float currentRecoilXPos;
+    private int shotsFired = 0;
+
     private BossController bossController; // The BossController component
     private CameraShake cameraShake; // The CameraShake component
     private GunUI gunUI; // The GunUI component
@@ -22,8 +31,7 @@ public class Gun : MonoBehaviour
     private const float oneSecond = 1f; // The amount of seconds in a second
     private const float minute = 60f; // The amount of seconds in a minute
     private bool isGunReady;
-    private int checkIfShootPressed;
-    private bool isShooting;
+    private bool isShooting = false;
 
     private void Awake()
     {
@@ -45,7 +53,6 @@ public class Gun : MonoBehaviour
     {
         isGunReady = false;
         gunUI.UpdateAmmoCounter(gunData.currentAmmo, gunData.totalAmmo);
-        Debug.Log(gunData.totalAmmo);
         yield return new WaitForSeconds(gunData.drawTime);
         isGunReady = true;
     }
@@ -75,13 +82,14 @@ public class Gun : MonoBehaviour
     {
         gunData.reloading = false; // Set reloading to false
         StartCoroutine(DelayedUpdateAmmoCounter()); // Delay the initial ammo counter update
-        gunData.totalAmmo = gunData.startingAmmo; // Set the total ammo to the starting ammo
+        gunData.totalAmmo = gunData.startingAmmo;
+        gunData.currentAmmo = gunData.magSize;
     }
 
-    private IEnumerator DelayedUpdateAmmoCounter()
+    private IEnumerator DelayedUpdateAmmoCounter() // delaying update of ammo counter to avoid null reference exception
     {
-        yield return new WaitForEndOfFrame(); // Wait for the end of the frame
-        gunUI.UpdateAmmoCounter(gunData.currentAmmo, gunData.totalAmmo); // Update the ammo counter
+        yield return new WaitForEndOfFrame();
+        gunUI.UpdateAmmoCounter(gunData.currentAmmo, gunData.totalAmmo);
     }
 
     private void Update()
@@ -127,34 +135,34 @@ public class Gun : MonoBehaviour
     private bool CanShoot() => isGunReady && gunData.currentAmmo > 0 && !gunData.reloading && timeSinceLastShot >= oneSecond / (gunData.fireRate / minute); // Method for checking if the gun can shoot and checking the fire rate of the gun
     private void Shoot()
     {
-        checkIfShootPressed++;
-        if (checkIfShootPressed == 2)
+        isShooting = !isShooting;
+        if (!isShooting)
         {
-            checkIfShootPressed = 0;
-            isShooting = false;
+            shotsFired = 0;
             return;
         }
 
         if (CanShoot()) // If the gun can shoot
         {
-            isShooting = true;
-            if (checkIfShootPressed == 1 && gunData.semiAutomatic) StartCoroutine(ShootContinuously()); // If the gun is semi automatic
+            if (isShooting && gunData.semiAutomatic) StartCoroutine(ShootContinuously()); // If the gun is semi automatic
             else if (!gunData.semiAutomatic) CreateBullet(); //not semi automatic
         }
     }
 
     private IEnumerator ShootContinuously()
     {
-        while (isShooting)
+        while (isShooting && gunData.currentAmmo > 0)
         {
             CreateBullet();
             yield return new WaitForSeconds(oneSecond / (gunData.fireRate / minute));
         }
+        shotsFired = 0;
     }
 
     private void CreateBullet()
     {
         GunShotEffects();
+
 
         if (Physics.Raycast(cam.position, cam.forward, out RaycastHit hitInfo, gunData.maxDistance))
         {
@@ -173,6 +181,22 @@ public class Gun : MonoBehaviour
         gunUI.UpdateAmmoCounter(gunData.currentAmmo, gunData.totalAmmo); // Update the ammo counter
         gunUI.AnimateGunUI(gunUI.ammoCounter, 75f, 85f, 0.5f, 1f); // Animate the font size of the ammo counter
         timeSinceLastShot = 0; // Reset the time since the last shot
+        RecoilMath();
+    }
+
+    private void RecoilMath()
+    {
+        float recoilMultiplier = shotsFired <= initialShots ? 0.5f : 1f; // Reduce recoil for the first few shots
+
+        currentRecoilXPos = ((Random.value - .5f) / 2) * recoilAmountX * recoilMultiplier;
+        currentRecoilYPos = ((Random.value - .5f) / 2) * (timeSinceLastShot >= maxRecoilTime ? recoilAmountY / 4 : recoilAmountY) * recoilMultiplier;
+
+        PlayerLook playerLook = cam.GetComponentInParent<PlayerLook>();
+        if (playerLook == null) return;
+
+        playerLook.wantedCameraXRotation -= Mathf.Abs(currentRecoilYPos);
+        playerLook.wantedCameraYRotation -= currentRecoilXPos;
+        shotsFired++;
     }
 
     private void GunShotEffects() // Method for when the gun is shot, these are the side effects

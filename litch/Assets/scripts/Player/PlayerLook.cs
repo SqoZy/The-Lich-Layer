@@ -8,6 +8,10 @@ public class PlayerLook : MonoBehaviour
     [SerializeField] private Transform playerBody;
 
     private float xRotation = 0f;
+    private float yRotation = 0f;
+
+    public float wantedCameraXRotation;
+    public float wantedCameraYRotation;
 
     private void Start()
     {
@@ -22,7 +26,16 @@ public class PlayerLook : MonoBehaviour
         xRotation -= mouseY;
         xRotation = Mathf.Clamp(xRotation, -90f, 90f);
 
+        yRotation += mouseX;
+
+        // Apply recoil
+        xRotation += wantedCameraXRotation;
+        yRotation += wantedCameraYRotation;
         transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
-        playerBody.Rotate(Vector3.up * mouseX);
+        playerBody.localRotation = Quaternion.Euler(0f, yRotation, 0f);
+
+        // Reset recoil values
+        wantedCameraXRotation = 0f;
+        wantedCameraYRotation = 0f;
     }
 }
