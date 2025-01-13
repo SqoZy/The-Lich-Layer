@@ -31,8 +31,7 @@ public class Gun : MonoBehaviour
     private const float oneSecond = 1f; // The amount of seconds in a second
     private const float minute = 60f; // The amount of seconds in a minute
     private bool isGunReady;
-    private int checkIfShootPressed;
-    private bool isShooting;
+    private bool isShooting = false;
 
     private void Awake()
     {
@@ -136,19 +135,16 @@ public class Gun : MonoBehaviour
     private bool CanShoot() => isGunReady && gunData.currentAmmo > 0 && !gunData.reloading && timeSinceLastShot >= oneSecond / (gunData.fireRate / minute); // Method for checking if the gun can shoot and checking the fire rate of the gun
     private void Shoot()
     {
-        checkIfShootPressed++;
-        if (checkIfShootPressed == 2)
+        isShooting = !isShooting;
+        if (!isShooting)
         {
-            checkIfShootPressed = 0;
-            isShooting = false;
             shotsFired = 0;
             return;
         }
 
         if (CanShoot()) // If the gun can shoot
         {
-            isShooting = true;
-            if (checkIfShootPressed == 1 && gunData.semiAutomatic) StartCoroutine(ShootContinuously()); // If the gun is semi automatic
+            if (isShooting && gunData.semiAutomatic) StartCoroutine(ShootContinuously()); // If the gun is semi automatic
             else if (!gunData.semiAutomatic) CreateBullet(); //not semi automatic
         }
     }
@@ -166,6 +162,7 @@ public class Gun : MonoBehaviour
     private void CreateBullet()
     {
         GunShotEffects();
+
 
         if (Physics.Raycast(cam.position, cam.forward, out RaycastHit hitInfo, gunData.maxDistance))
         {
