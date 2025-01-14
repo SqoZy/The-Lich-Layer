@@ -1,0 +1,20 @@
+image: unityci/editor:ubuntu-2022.3.45f1-windows-mono-3.1.0
+stages:
+  - build
+
+variables:
+  UNITY_PROJECT_PATH: "."
+
+before_script:
+  - echo "Starting Unity build pipeline..."
+
+build_game:
+  stage: build
+  tags:
+    - hva
+  script:
+    - unity-editor -batchmode -nographics -quit -projectPath $UNITY_PROJECT_PATH -buildTarget StandaloneWindows64 -buildPath ./Litch_Build/Builds/game.exe
+  artifacts:
+    paths:
+      - Builds/
+
