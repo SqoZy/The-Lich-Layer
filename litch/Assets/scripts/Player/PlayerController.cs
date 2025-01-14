@@ -31,17 +31,18 @@ public class PlayerController : MonoBehaviour
 
 
     [Header("Health")]
-    [SerializeField] private readonly float maxHealth = 100;
+    private readonly float maxHealth = 100;
     private float curHealth;
     private HealthManager healthManager;
 
     [Header("Dash")]
-    private bool canDash;
-    private bool isDashing;
     [SerializeField] private float dashCooldown = 1f;
     [SerializeField] private float dashForce = 10f;
     [SerializeField] private float dashDuration = 0.2f;
+    private bool canDash;
+    private bool isDashing;
 
+    [Header("Misc")]
     [SerializeField] private Rigidbody playerRigidbody;
     [SerializeField] private Transform orientation;
     private Vector3 moveDirection;

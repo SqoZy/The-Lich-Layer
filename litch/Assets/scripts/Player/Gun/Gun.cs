@@ -188,8 +188,8 @@ public class Gun : MonoBehaviour
     {
         float recoilMultiplier = shotsFired <= initialShots ? 0.5f : 1f; // Reduce recoil for the first few shots
 
-        currentRecoilXPos = ((Random.value - .5f) / 2) * recoilAmountX * recoilMultiplier;
-        currentRecoilYPos = ((Random.value - .5f) / 2) * (timeSinceLastShot >= maxRecoilTime ? recoilAmountY / 4 : recoilAmountY) * recoilMultiplier;
+        currentRecoilXPos = (Random.value - .5f) / 2 * recoilAmountX * recoilMultiplier;
+        currentRecoilYPos = (Random.value - .5f) / 2 * (timeSinceLastShot >= maxRecoilTime ? recoilAmountY / 4 : recoilAmountY) * recoilMultiplier;
 
         PlayerLook playerLook = cam.GetComponentInParent<PlayerLook>();
         if (playerLook == null) return;
