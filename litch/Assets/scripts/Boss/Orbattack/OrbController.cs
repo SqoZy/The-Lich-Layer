@@ -7,6 +7,7 @@ public class OrbController : MonoBehaviour
     private readonly float speed = 20f;
     private Vector3 moveDirection;
     private int mobType = 0;
+    private bool destroyed = false;
 
     void Start()
     {
@@ -24,11 +25,13 @@ public class OrbController : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
+        if (destroyed) return;
         if (collision.collider.CompareTag("Boss") || collision.collider.CompareTag("Barrier") || collision.collider.CompareTag("Meteor")) return;
 
         if (collision.collider.CompareTag("Ground") || collision.collider.CompareTag("Pillar"))
         {
             mobSpawner.SpawnMob(transform.position, mobType);
+            destroyed = true;
         }
         Destroy(gameObject);
     }

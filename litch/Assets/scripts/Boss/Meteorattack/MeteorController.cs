@@ -11,6 +11,7 @@ public class MeteorController : MonoBehaviour
     private GameObject hitWarning;
     private float arcHeight = 5f;
     private float floorheight = 0.3f;
+    private bool destroyed = false;
 
     void Start()
     {
@@ -46,12 +47,14 @@ public class MeteorController : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
+        if (destroyed) return;
         if (collision.collider.CompareTag("Orb")) return;
 
         if (collision.collider.CompareTag("Ground"))
         {
             Vector3 shockwavePosition = new Vector3(transform.position.x, floorheight, transform.position.z);
             Instantiate(shockwavePrefab, shockwavePosition, shockwavePrefab.transform.rotation);
+            destroyed = true;
         }
         else if (collision.collider.CompareTag("Player"))
         {
