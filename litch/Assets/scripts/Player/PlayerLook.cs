@@ -10,8 +10,8 @@ public class PlayerLook : MonoBehaviour
     private float xRotation = 0f;
     private float yRotation = 0f;
 
-    public float wantedCameraXRotation;
-    public float wantedCameraYRotation;
+    [HideInInspector] public float wantedCameraXRotation;
+    [HideInInspector] public float wantedCameraYRotation;
 
     private void Start()
     {

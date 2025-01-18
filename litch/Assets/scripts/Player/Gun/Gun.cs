@@ -31,6 +31,7 @@ public class Gun : MonoBehaviour
     private const float oneSecond = 1f; // The amount of seconds in a second
     private const float minute = 60f; // The amount of seconds in a minute
     private bool isGunReady;
+    private bool canAim = true;
     private bool isShooting = false;
 
     private void Awake()
@@ -69,6 +70,8 @@ public class Gun : MonoBehaviour
         PlayerController.shootInput += Shoot;
         PlayerController.reloadInput += StartReload;
         PlayerController.SendSpeed += RunAnimation;
+        PlayerController.aimInput += StartAim;
+        PlayerController.OnPlayerJumpOrLand += HandleJumpOrLand;
     }
 
     private void UnsubscribeInputEvents()
@@ -76,6 +79,8 @@ public class Gun : MonoBehaviour
         PlayerController.shootInput -= Shoot;
         PlayerController.reloadInput -= StartReload;
         PlayerController.SendSpeed -= RunAnimation;
+        PlayerController.aimInput -= StartAim;
+        PlayerController.OnPlayerJumpOrLand += HandleJumpOrLand;
     }
 
     private void Start()
@@ -103,27 +108,33 @@ public class Gun : MonoBehaviour
         if (isGunReady && !gunData.reloading && gunData.totalAmmo > 0) StartCoroutine(Reload()); // Start the coroutine for reloading the gun
     }
 
-    private IEnumerator Reload() // Coroutine for reloading the gun
+    private IEnumerator Reload()
     {
-        gunAnimator.SetTrigger("reload"); // Set the reload trigger
-        gunUI.AnimateGunUI(gunUI.ammoRemaining, 75f, 85f, gunData.reloadTime, 1f); // Animate the font size of the ammo counter
-        gunData.reloading = true; // Set reloading to true
-        yield return new WaitForSeconds(gunData.reloadTime); // Wait for the reload time
+        ReloadEffects();
+        gunData.reloading = true;
+        yield return new WaitForSeconds(gunData.reloadTime);
 
         int ammoNeeded = gunData.magSize - gunData.currentAmmo; // Calculate the ammo needed to fill the magazine
-        if (gunData.totalAmmo < ammoNeeded) // If total ammo is less than the ammo needed
+        if (gunData.totalAmmo < ammoNeeded)
         {
-            gunData.currentAmmo += gunData.totalAmmo; // Add the remaining total ammo to the current ammo
-            gunData.totalAmmo = 0; // Set total ammo to zero
+            gunData.currentAmmo += gunData.totalAmmo;
+            gunData.totalAmmo = 0;
         }
         else
         {
-            gunData.totalAmmo -= ammoNeeded; // Subtract the ammo needed from the total ammo
-            gunData.currentAmmo = gunData.magSize; // Set the current ammo to the magazine size
+            gunData.totalAmmo -= ammoNeeded;
+            gunData.currentAmmo = gunData.magSize;
         }
 
-        gunData.reloading = false; // Set reloading to false
-        gunUI.UpdateAmmoCounter(gunData.currentAmmo, gunData.totalAmmo); // Update the ammo counter
+        gunData.reloading = false;
+        gunUI.UpdateAmmoCounter(gunData.currentAmmo, gunData.totalAmmo);
+    }
+
+    private void ReloadEffects()
+    {
+        gunAnimator.SetTrigger("reload"); // Set the reload trigger
+        gunSounds.PlayReloadSound(); // Play the reload sound
+        gunUI.AnimateGunUI(gunUI.ammoRemaining, 75f, 85f, gunData.reloadTime, 1f); // Animate the font size of the ammo counter
     }
 
     public void AddAmmo(int ammo) // Method for adding ammo to the gun
@@ -141,6 +152,7 @@ public class Gun : MonoBehaviour
             shotsFired = 0;
             return;
         }
+        if (gunData.currentAmmo <= 0) gunSounds.PlayEmptyMagSound();
 
         if (CanShoot()) // If the gun can shoot
         {
@@ -207,9 +219,9 @@ public class Gun : MonoBehaviour
         muzzleFlash.Play(); // Play the muzzle flash effect
         muzzleLight.SetActive(true); // Enable the muzzle light
 
-        bullet.transform.position = muzzle.position + (muzzle.forward * gunData.maxDistance); // Set the position of the bullet trail
+        bullet.transform.position = muzzle.position + (cam.forward * gunData.maxDistance);
 
-        gunAnimator.Play("shoot", -1, 0f); // Play the shoot animation from the beginning
+        gunAnimator.SetTrigger("shoot");
         gunSounds.PlayShotSound(); // Play the shot sound
         StartCoroutine(cameraShake.Shake(0.0001f));
     }
@@ -217,6 +229,26 @@ public class Gun : MonoBehaviour
     private void RunAnimation(float speed)
     {
         gunAnimator.SetFloat("moving", speed);
-        gunAnimator.SetBool("ismoving", speed > 0);
+    }
+
+    private void StartAim()
+    {
+        gunAnimator.SetBool("aiming", canAim);
+        Debug.Log(canAim);
+        if (canAim) gunAnimator.SetTrigger("startAiming");
+        canAim = !canAim;
+    }
+
+    private void HandleJumpOrLand(bool isJumping)
+    {
+        if (isJumping)
+        {
+            gunAnimator.SetTrigger("startJumping");
+            gunAnimator.SetBool("jumping", true);
+        }
+        else
+        {
+            gunAnimator.SetBool("jumping", false);
+        }
     }
 }

@@ -48,11 +48,14 @@ public class PlayerController : MonoBehaviour
     private Vector3 moveDirection;
     public static Action shootInput;
     public static Action reloadInput;
+    public static Action aimInput;
     public static Action<InputValue> switchWeaponInput;
     public static Action<float> SendSpeed;
+    public static Action<bool> OnPlayerJumpOrLand;
     private PlayerControls playerControls;
     private BossController boss;
     private Vector3 movementForce;
+    private PlayerSound playerSound;
 
     private void Awake()
     {
@@ -75,6 +78,8 @@ public class PlayerController : MonoBehaviour
         healthManager = FindObjectOfType<HealthManager>();
 
         boss = GameObject.Find("Boss").GetComponent<BossController>();
+
+        playerSound = GetComponentInChildren<PlayerSound>();
     }
 
     private void Update()
@@ -85,8 +90,14 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        bool wasGrounded = isGrounded;
         isGrounded = IsGrounded();
         MovePlayer();
+
+        if (!wasGrounded && isGrounded)
+        {
+            OnPlayerJumpOrLand?.Invoke(false); // Trigger the land event with false
+        }
     }
 
     public void TakeDamage(float damage)
@@ -116,10 +127,24 @@ public class PlayerController : MonoBehaviour
         movementForce = moveDirection.normalized * moveSpeed * movementForceMultiplier;
 
         if (isGrounded)
+        {
             playerRigidbody.AddForce(movementForce);
-        else if (!isGrounded)
+            if (moveInput != Vector2.zero)
+            {
+                playerSound.PlayRunningSound();
+            }
+            else
+            {
+                playerSound.StopRunningSound();
+            }
+        }
+        else
+        {
             playerRigidbody.AddForce(movementForce * airMultiplier);
+            playerSound.StopRunningSound();
+        }
     }
+
     private void SpeedControl()
     {
         if (isDashing) return;
@@ -140,6 +165,7 @@ public class PlayerController : MonoBehaviour
             playerRigidbody.velocity = new Vector3(playerRigidbody.velocity.x, 0f, playerRigidbody.velocity.z);
             playerRigidbody.AddForce(Vector2.up * jumpForce, ForceMode.Impulse);
             canJump = false;
+            OnPlayerJumpOrLand?.Invoke(true); // Trigger the jump event with true
             Invoke(nameof(ResetJump), jumpCooldown);
         }
     }
@@ -153,6 +179,7 @@ public class PlayerController : MonoBehaviour
 
     private IEnumerator Dash()
     {
+        playerSound.StopRunningSound();
         canDash = false;
         isDashing = true;
         playerRigidbody.useGravity = false;
@@ -183,6 +210,11 @@ public class PlayerController : MonoBehaviour
     private void OnSwitchWeapon(InputValue value)
     {
         switchWeaponInput?.Invoke(value);
+    }
+
+    private void OnAim()
+    {
+        aimInput?.Invoke();
     }
 
     private void AnimationControl()
