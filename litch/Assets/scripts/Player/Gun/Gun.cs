@@ -226,10 +226,8 @@ public class Gun : MonoBehaviour
         StartCoroutine(cameraShake.Shake(0.0001f));
     }
 
-    private void RunAnimation(float speed)
-    {
-        gunAnimator.SetFloat("moving", speed);
-    }
+    private void RunAnimation(float speed) => gunAnimator.SetFloat("moving", speed);
+
 
     private void StartAim()
     {
@@ -246,9 +244,6 @@ public class Gun : MonoBehaviour
             gunAnimator.SetTrigger("startJumping");
             gunAnimator.SetBool("jumping", true);
         }
-        else
-        {
-            gunAnimator.SetBool("jumping", false);
-        }
+        else gunAnimator.SetBool("jumping", false);
     }
 }

@@ -7,10 +7,7 @@ public class GunSound : MonoBehaviour
     [SerializeField] private AudioClip emptyMag;
     [SerializeField] private AudioClip reload;
 
-    public void PlayShotSound()
-    {
-        src.PlayOneShot(shot); // Play the shot sound without cutting off previous sounds
-    }
+    public void PlayShotSound() => src.PlayOneShot(shot); // Play the shot sound without cutting off previous sounds
 
     public void PlayReloadSound()
     {
@@ -23,5 +20,4 @@ public class GunSound : MonoBehaviour
         src.clip = emptyMag;
         src.Play();
     }
-
 }

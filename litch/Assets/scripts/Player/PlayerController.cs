@@ -22,13 +22,11 @@ public class PlayerController : MonoBehaviour
     private const float groundCheckDistanceMultiplier = 0.5f;
     private const float groundCheckOffset = 0.2f;
 
-
     [Header("Jumping")]
     [SerializeField] private float jumpForce;
     [SerializeField] private float jumpCooldown;
     [SerializeField] private float airMultiplier;
     private bool canJump;
-
 
     [Header("Health")]
     private readonly float maxHealth = 100;
@@ -75,10 +73,9 @@ public class PlayerController : MonoBehaviour
         isDashing = false;
 
         curHealth = maxHealth;
+
         healthManager = FindObjectOfType<HealthManager>();
-
         boss = GameObject.Find("Boss").GetComponent<BossController>();
-
         playerSound = GetComponentInChildren<PlayerSound>();
     }
 
@@ -94,10 +91,7 @@ public class PlayerController : MonoBehaviour
         isGrounded = IsGrounded();
         MovePlayer();
 
-        if (!wasGrounded && isGrounded)
-        {
-            OnPlayerJumpOrLand?.Invoke(false); // Trigger the land event with false
-        }
+        if (!wasGrounded && isGrounded) OnPlayerJumpOrLand?.Invoke(false); // Trigger the land event with false
     }
 
     public void TakeDamage(float damage)
@@ -115,10 +109,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private bool IsGrounded()
-    {
-        return Physics.Raycast(transform.position, Vector3.down, playerHeight * groundCheckDistanceMultiplier + groundCheckOffset, groundLayer);
-    }
+    private bool IsGrounded() => Physics.Raycast(transform.position, Vector3.down, playerHeight * groundCheckDistanceMultiplier + groundCheckOffset, groundLayer);
 
     private void MovePlayer()
     {
@@ -129,14 +120,8 @@ public class PlayerController : MonoBehaviour
         if (isGrounded)
         {
             playerRigidbody.AddForce(movementForce);
-            if (moveInput != Vector2.zero)
-            {
-                playerSound.PlayRunningSound();
-            }
-            else
-            {
-                playerSound.StopRunningSound();
-            }
+            if (moveInput != Vector2.zero) playerSound.PlayRunningSound();
+            else playerSound.StopRunningSound();
         }
         else
         {
@@ -158,6 +143,7 @@ public class PlayerController : MonoBehaviour
         if (isGrounded) playerRigidbody.drag = groundDrag;
         else playerRigidbody.drag = 0;
     }
+
     private void OnJump()
     {
         if (canJump && isGrounded)
@@ -171,11 +157,12 @@ public class PlayerController : MonoBehaviour
     }
 
     private void ResetJump() => canJump = true;
-
-    private void OnDash()
-    {
-        if (canDash) StartCoroutine(Dash());
-    }
+    private void OnMove(InputValue inputvalue) => moveInput = inputvalue.Get<Vector2>();
+    private void OnShoot() => shootInput?.Invoke();
+    private void OnReload() => reloadInput?.Invoke();
+    private void OnSwitchWeapon(InputValue value) => switchWeaponInput?.Invoke(value);
+    private void OnAim() => aimInput?.Invoke();
+    private void OnDash() => _ = canDash ? StartCoroutine(Dash()) : null;
 
     private IEnumerator Dash()
     {
@@ -195,28 +182,6 @@ public class PlayerController : MonoBehaviour
         canDash = true;
     }
 
-    private void OnMove(InputValue inputvalue) => moveInput = inputvalue.Get<Vector2>();
-
-    private void OnShoot()
-    {
-        shootInput?.Invoke();
-    }
-
-    private void OnReload()
-    {
-        reloadInput?.Invoke();
-    }
-
-    private void OnSwitchWeapon(InputValue value)
-    {
-        switchWeaponInput?.Invoke(value);
-    }
-
-    private void OnAim()
-    {
-        aimInput?.Invoke();
-    }
-
     private void AnimationControl()
     {
         float speed = new Vector3(playerRigidbody.velocity.x, 0, playerRigidbody.velocity.z).magnitude;
@@ -226,7 +191,6 @@ public class PlayerController : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Boss"))
-            boss.FightStarted = true;
+        if (other.CompareTag("Boss")) boss.FightStarted = true;
     }
 }
