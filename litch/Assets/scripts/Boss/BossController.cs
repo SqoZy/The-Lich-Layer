@@ -69,12 +69,12 @@ public class BossController : MonoBehaviour
         yield return new WaitForSeconds(timeBetweenOrbs); // Wait to shoot
         orbCount++;
         if (orbCount % 2 == 0) SpawnMeteor();
-        if (orbCount % 4 == 0)
+        if (orbCount % 5 == 0)
         {
             var destroyedPillars = new List<PillarController>();
             foreach (PillarController pillar in pillarControllers)
             {
-                if (pillar.isDestroyed) destroyedPillars.Add(pillar);
+                if (pillar.state == PillarController.PillarState.Inactive) destroyedPillars.Add(pillar);
             }
 
             if (destroyedPillars.Count > 0)
