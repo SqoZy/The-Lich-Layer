@@ -15,12 +15,12 @@ MonoBehaviour:
   name: Ak-74m
   damage: 20
   maxDistance: 200
-  fireRate: 1000
+  fireRate: 500
   drawTime: 0.65
   semiAutomatic: 1
-  currentAmmo: 15
+  currentAmmo: 30
   magSize: 30
-  totalAmmo: 90
+  totalAmmo: 78
   startingAmmo: 90
   reloadTime: 3.5
   reloading: 0
