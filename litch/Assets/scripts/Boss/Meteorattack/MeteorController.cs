@@ -9,13 +9,15 @@ public class MeteorController : MonoBehaviour
     private Rigidbody rb;
     private Vector3 spawnLocation;
     private GameObject hitWarning;
+    
     private float arcHeight = 5f;
     private float floorheight = 0.3f;
+    private float circleOffset = 1f;
     private bool destroyed = false;
 
     void Start()
     {
-        spawnLocation = new Vector3(transform.position.x, transform.position.y + -1f, transform.position.z);
+        spawnLocation = new Vector3(transform.position.x, transform.position.y - circleOffset, transform.position.z);
         playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
         rb = GetComponent<Rigidbody>();
 
