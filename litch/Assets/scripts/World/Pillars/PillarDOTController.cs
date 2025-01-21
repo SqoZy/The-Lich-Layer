@@ -3,16 +3,30 @@ using UnityEngine;
 
 public class PillarDOTController : MonoBehaviour
 {
-    
+    [SerializeField] private GameObject visibleZonePrefab;
+
     private PillarController pillarParent;
     private PlayerController player;
+    private GameObject visibleZone;
+
     private float startingRadius = 30f;
+    private float endingRadius = 3f;
+    private float visibleStartingRadius = 12f;
+    private float visibleEndingRadius = 1.2f;
+    private float waitBetweenRadiusDecrease = 0.05f;
+    private float sizeDecreaseRate = 0.1f;
+    private float visibleSizeDecreaseRate;
     private bool isPlayerInside = false;
+
+    void Awake() {
+        visibleZone = Instantiate(visibleZonePrefab, transform.position, Quaternion.identity);
+    }
 
     void Start()
     {
         player = FindObjectOfType<PlayerController>();
 
+        CalculateRates();
         StartCoroutine(DecreaseRadius());
     }
 
@@ -22,14 +36,24 @@ public class PillarDOTController : MonoBehaviour
 
     private IEnumerator DecreaseRadius()
     {
-        while (startingRadius > 0)
+        while (startingRadius > endingRadius)
         {
-            startingRadius -= 0.1f;
+            startingRadius -= sizeDecreaseRate;
+            visibleStartingRadius -= visibleSizeDecreaseRate;
+
             transform.localScale = new Vector3(startingRadius, 0.01f, startingRadius);
-            yield return new WaitForSeconds(0.05f);
+            visibleZone.transform.localScale = new Vector3(visibleStartingRadius, 0.01f, visibleStartingRadius);
+
+            yield return new WaitForSeconds(waitBetweenRadiusDecrease);
         }
         pillarParent.state = PillarController.PillarState.Active;
         Destroy(gameObject);
+        Destroy(visibleZone);
+    }
+
+    private void CalculateRates() {
+        float duration = (startingRadius - endingRadius) * waitBetweenRadiusDecrease / sizeDecreaseRate;
+        visibleSizeDecreaseRate = (visibleStartingRadius - visibleEndingRadius) / duration * waitBetweenRadiusDecrease;
     }
 
     private void OnTriggerEnter(Collider other)

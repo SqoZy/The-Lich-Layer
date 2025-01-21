@@ -8,6 +8,7 @@ public class PillarController : MonoBehaviour
     public enum PillarState
     {
         Active,
+        HasZone,
         Inactive
     }
 
@@ -15,6 +16,7 @@ public class PillarController : MonoBehaviour
 
     private float activeTowerY = 0f;
     private float inactiveTowerY = -9f;
+    private float middleOffset = 1f;
 
 
     public IEnumerator RespawnPillar() {
@@ -22,7 +24,7 @@ public class PillarController : MonoBehaviour
             transform.position = new Vector3(transform.position.x, transform.position.y + 0.1f, transform.position.z);
             yield return new WaitForSeconds(0.1f);
         }
-        state = PillarState.Active;
+        state = PillarState.HasZone;
         spawnDotZone();
     }
 
@@ -34,7 +36,8 @@ public class PillarController : MonoBehaviour
     }
 
     private void spawnDotZone() {
-        Vector3 zonePosition = new Vector3(transform.position.x, 0.3f, transform.position.z);
+        Vector3 pillarMiddle = new Vector3(transform.position.x + middleOffset, 0.3f, transform.position.z - middleOffset);
+        Vector3 zonePosition = pillarMiddle;
         GameObject dotZone = Instantiate(dotZonePrefab, zonePosition, Quaternion.identity);
         dotZone.GetComponent<PillarDOTController>().setPillar(this);
     }
