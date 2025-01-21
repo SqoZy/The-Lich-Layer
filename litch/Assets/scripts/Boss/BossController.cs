@@ -84,7 +84,7 @@ public class BossController : MonoBehaviour
             }
         }
 
-        //else SpawnOrb();
+        else SpawnOrb();
         isShooting = false;
     }
 
