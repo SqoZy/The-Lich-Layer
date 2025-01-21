@@ -5,7 +5,7 @@ public class SummonerManager : MobManager
 {
     BarrierManager barrierManager;
     private readonly float respawnTime = 10f;
-    private readonly float DeathAnimation = 3.5f;
+    private readonly float DeathAnimation = 2.1f;
     private LineRenderer lineRenderer;
     private Animator summonerAnimator;
     public Vector3 respawnLocation;

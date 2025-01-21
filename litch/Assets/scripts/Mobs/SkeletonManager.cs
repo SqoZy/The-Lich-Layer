@@ -7,6 +7,8 @@ public class SkeletonManager : MobManager
     private float currentSpeed;
     private readonly float stopDistance = 15f;
     private readonly float attackSpeed = 2f;
+    private readonly float waitForAnimation = 1.433f;
+
     private float lastShotTime;
 
     [SerializeField] private GameObject arrowPrefab;
@@ -47,7 +49,7 @@ public class SkeletonManager : MobManager
     private IEnumerator AtackAnimation()
     {
         archerAnimator.SetTrigger("attack");
-        yield return new WaitForSeconds(1.433f);
+        yield return new WaitForSeconds(waitForAnimation);
     }
 
     public override void TakeDamage(float damage)
@@ -60,9 +62,9 @@ public class SkeletonManager : MobManager
     private IEnumerator DamageAnimation()
     {
         archerAnimator.Play("ArcherHit");
-        yield return new WaitForSeconds(1.433f);
+        yield return new WaitForSeconds(waitForAnimation);
     }
-    
+
     private void ResetSpeed() => speed = currentSpeed;
 
     protected override void Die() => StartCoroutine(DieAnimation());
@@ -79,7 +81,7 @@ public class SkeletonManager : MobManager
         Rigidbody rb = GetComponent<Rigidbody>();
         if (rb != null) rb.useGravity = false;
 
-        yield return new WaitForSeconds(1.433f);
+        yield return new WaitForSeconds(waitForAnimation);
         base.Die();
     }
 }

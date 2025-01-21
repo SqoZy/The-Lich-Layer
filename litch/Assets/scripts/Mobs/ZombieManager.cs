@@ -6,6 +6,8 @@ public class ZombieManager : MobManager
     private Animator zombieAnimator;
     private float currentSpeed;
     private readonly float damage = 10;
+    private readonly float waitForDamageAnimation = 1.433f;
+    private readonly float waitForDeathAnimation = 1.48f;
 
     protected override void Start()
     {
@@ -45,7 +47,7 @@ public class ZombieManager : MobManager
     private IEnumerator DamageAnimation()
     {
         zombieAnimator.Play("ZombieHit");
-        yield return new WaitForSeconds(1.433f);
+        yield return new WaitForSeconds(waitForDamageAnimation);
         ResetSpeed();
     }
 
@@ -64,7 +66,7 @@ public class ZombieManager : MobManager
         Rigidbody rb = GetComponent<Rigidbody>();
         if (rb != null) rb.useGravity = false;
 
-        yield return new WaitForSeconds(2.967f);
+        yield return new WaitForSeconds(waitForDeathAnimation);
         base.Die();
     }
 }

@@ -64,6 +64,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6dc6405aad36c594aa3ee726b0a11868, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -8569124097836517580, guid: 6dc6405aad36c594aa3ee726b0a11868, type: 3}
       propertyPath: m_Layer
       value: 6
