@@ -1,14 +1,18 @@
 using UnityEngine;
+using System.Collections;
 
 public class SummonerManager : MobManager
 {
     BarrierManager barrierManager;
     private readonly float respawnTime = 10f;
+    private readonly float DeathAnimation = 2.1f;
     private LineRenderer lineRenderer;
+    private Animator summonerAnimator;
     public Vector3 respawnLocation;
     protected override void Start()
     {
         barrierManager = GetComponentInParent<BarrierManager>();
+        summonerAnimator = GetComponent<Animator>();
 
         target = barrierManager.GetComponentInChildren<Transform>();
         lineRenderer = GetComponent<LineRenderer>();
@@ -20,6 +24,15 @@ public class SummonerManager : MobManager
     protected override void Die()
     {
         respawnLocation = transform.position;
+        summonerAnimator.SetBool("death", true);
+        StartCoroutine(DieCoroutine());
+
+
+    }
+
+    protected IEnumerator DieCoroutine()
+    {
+        yield return new WaitForSeconds(DeathAnimation);
         barrierManager.DeactivateSummoner(gameObject);
         Invoke("Respawn", respawnTime);
     }
@@ -27,8 +40,18 @@ public class SummonerManager : MobManager
     protected void Respawn()
     {
         gameObject.SetActive(true);
+        summonerAnimator.SetBool("reviving", true);
         transform.position = new Vector3(transform.position.x, respawnLocation.y - 2, transform.position.z);
-        barrierManager.Invoke("ActivateBarrier", respawnTime);
+        StartCoroutine(RespawnCoroutine());
+    }
+
+    private IEnumerator RespawnCoroutine()
+    {
+        yield return new WaitForSeconds(respawnTime);
+        Debug.Log("barrier activated");
+        summonerAnimator.SetBool("death", false);
+        summonerAnimator.SetBool("reviving", false);
+        barrierManager.ActivateBarrier();
     }
 
     protected override void Move()
@@ -37,7 +60,9 @@ public class SummonerManager : MobManager
         {
             lineRenderer.enabled = false;
             transform.position += Vector3.up * 0.25f * Time.deltaTime;
-        } else {
+        }
+        else
+        {
             lineRenderer.enabled = true;
         }
     }

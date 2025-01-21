@@ -2072,6 +2072,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: BarrierSummoner
       objectReference: {fileID: 0}
+    - target: {fileID: 5366310049416714509, guid: 111eb1a03417c5541a07ecb7aa8620a7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8532039496288580005, guid: 111eb1a03417c5541a07ecb7aa8620a7, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

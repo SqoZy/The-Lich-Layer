@@ -24,9 +24,10 @@ public class Gun : MonoBehaviour
     private int shotsFired = 0;
 
     private BossController bossController; // The BossController component
-    private CameraShake cameraShake; // The CameraShake component
+    private CameraShake cameraShake;
     private GunUI gunUI; // The GunUI component
     private HitmarkerController hitmarkerController;
+    private CrosshairController crosshairController;
     private float timeSinceLastShot; // The time since the last shot
     private const float oneSecond = 1f; // The amount of seconds in a second
     private const float minute = 60f; // The amount of seconds in a minute
@@ -36,10 +37,11 @@ public class Gun : MonoBehaviour
 
     private void Awake()
     {
-        cameraShake = FindObjectOfType<CameraShake>();  // Find the CameraShake component in the scene
+        cameraShake = FindObjectOfType<CameraShake>();
         bossController = FindObjectOfType<BossController>(); // Find the BossController component in the scene
         gunUI = FindObjectOfType<GunUI>(); // Find the GunUI component in the scene
         hitmarkerController = FindObjectOfType<HitmarkerController>();
+        crosshairController = FindObjectOfType<CrosshairController>();
         gunSounds = GetComponent<GunSound>(); // Get the GunSound component
     }
 
@@ -222,7 +224,7 @@ public class Gun : MonoBehaviour
         bullet.transform.position = muzzle.position + (cam.forward * gunData.maxDistance);
 
         gunAnimator.SetTrigger("shoot");
-        gunSounds.PlayShotSound(); // Play the shot sound
+        gunSounds.PlayShotSound();
         StartCoroutine(cameraShake.Shake(0.0001f));
     }
 
@@ -232,8 +234,8 @@ public class Gun : MonoBehaviour
     private void StartAim()
     {
         gunAnimator.SetBool("aiming", canAim);
-        Debug.Log(canAim);
         if (canAim) gunAnimator.SetTrigger("startAiming");
+        crosshairController.SetCrosshairActive(!canAim);
         canAim = !canAim;
     }
 
