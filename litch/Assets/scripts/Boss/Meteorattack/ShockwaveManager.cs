@@ -17,15 +17,13 @@ public class ShockwaveManager : MonoBehaviour
         player = GameObject.FindGameObjectWithTag("Player");
         Collider playerCollider = player.GetComponent<Collider>();
 
-        if (playerCollider != null)
-        {
-            shockwave.trigger.SetCollider(0, playerCollider);
-        }
+        if (playerCollider != null) shockwave.trigger.SetCollider(0, playerCollider);
 
         playerController = player.GetComponent<PlayerController>();
     }
 
-    void OnParticleTrigger() {
+    void OnParticleTrigger()
+    {
         if (playerHit) return;
         playerController.TakeDamage(shockwaveDamage);
         playerHit = true;

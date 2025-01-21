@@ -24,7 +24,7 @@ public class Gun : MonoBehaviour
     private int shotsFired = 0;
 
     private BossController bossController; // The BossController component
-    private CameraShake cameraShake; // The CameraShake component
+    private CameraShake cameraShake;
     private GunUI gunUI; // The GunUI component
     private HitmarkerController hitmarkerController;
     private float timeSinceLastShot; // The time since the last shot
@@ -36,7 +36,7 @@ public class Gun : MonoBehaviour
 
     private void Awake()
     {
-        cameraShake = FindObjectOfType<CameraShake>();  // Find the CameraShake component in the scene
+        cameraShake = FindObjectOfType<CameraShake>();
         bossController = FindObjectOfType<BossController>(); // Find the BossController component in the scene
         gunUI = FindObjectOfType<GunUI>(); // Find the GunUI component in the scene
         hitmarkerController = FindObjectOfType<HitmarkerController>();
@@ -222,7 +222,7 @@ public class Gun : MonoBehaviour
         bullet.transform.position = muzzle.position + (cam.forward * gunData.maxDistance);
 
         gunAnimator.SetTrigger("shoot");
-        gunSounds.PlayShotSound(); // Play the shot sound
+        gunSounds.PlayShotSound();
         StartCoroutine(cameraShake.Shake(0.0001f));
     }
 
