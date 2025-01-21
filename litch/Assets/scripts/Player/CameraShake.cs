@@ -4,8 +4,11 @@ using UnityEngine;
 
 public class CameraShake : MonoBehaviour
 {
+    public void ShakeScreen() => StartCoroutine(Shake(0.1f));
+
     public IEnumerator Shake(float shakeMagnitude)
     {
+        Debug.Log("Shake");
         float duration = 0.3f; // The duration of the shake
         Vector3 originalPos = transform.localPosition; // The original position of the camera
         float elapsed = 0.0f; // The time that has passed since the shake started

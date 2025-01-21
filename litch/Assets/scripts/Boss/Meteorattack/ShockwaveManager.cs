@@ -30,7 +30,8 @@ public class ShockwaveManager : MonoBehaviour
         playerController = player.GetComponent<PlayerController>();
     }
 
-    void OnParticleTrigger() {
+    void OnParticleTrigger()
+    {
         if (playerHit) return;
         playerController.TakeDamage(shockwaveDamage);
         playerHit = true;
