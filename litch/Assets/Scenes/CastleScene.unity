@@ -666,6 +666,10 @@ PrefabInstance:
       propertyPath: OutputAudioMixerGroup
       value: 
       objectReference: {fileID: 3138972261375566684, guid: be2bd2eb956ddff41b73e7f9406b2941, type: 2}
+    - target: {fileID: 4199984984741766876, guid: 70f49878e97d7ee459982bf6977ecf9c, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4991626288406297300, guid: 70f49878e97d7ee459982bf6977ecf9c, type: 3}
       propertyPath: gunSounds
       value: 
@@ -18944,6 +18948,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -6.4
       objectReference: {fileID: 0}
+    - target: {fileID: 9139379525573452621, guid: 32c19f6bb8517454f9809371e7ed4885, type: 3}
+      propertyPath: meteorPrefab
+      value: 
+      objectReference: {fileID: 1666850903517826039, guid: 6ea909fc7e0129545bcb5491808cddec, type: 3}
     - target: {fileID: 9139379525573452621, guid: 32c19f6bb8517454f9809371e7ed4885, type: 3}
       propertyPath: pillarControllers.Array.size
       value: 4
