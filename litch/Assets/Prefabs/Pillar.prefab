@@ -50,6 +50,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b612d8918797e83478ef883c0edf4930, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  dotZonePrefab: {fileID: 4939713957818770359, guid: b5848f39f57a9c8459332afc2719ea03, type: 3}
   isDestroyed: 0
 --- !u!65 &2176590347536639362
 BoxCollider:

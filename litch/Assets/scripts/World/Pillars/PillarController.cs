@@ -3,10 +3,20 @@ using UnityEngine;
 
 public class PillarController : MonoBehaviour
 {
-    public bool isDestroyed = false;
+    [SerializeField] private GameObject dotZonePrefab;
+
+    public enum PillarState
+    {
+        Active,
+        HasZone,
+        Inactive
+    }
+
+    public PillarState state = PillarState.Active;
 
     private float activeTowerY = 0f;
     private float inactiveTowerY = -9f;
+    private float middleOffset = 1f;
 
 
     public IEnumerator RespawnPillar() {
@@ -14,13 +24,22 @@ public class PillarController : MonoBehaviour
             transform.position = new Vector3(transform.position.x, transform.position.y + 0.1f, transform.position.z);
             yield return new WaitForSeconds(0.1f);
         }
-        isDestroyed = false;
+        state = PillarState.HasZone;
+        spawnDotZone();
     }
 
     public void DestroyPillar()
     {
-        if (isDestroyed) return;
+        if (state != PillarState.Active) return;
         transform.position = new Vector3(transform.position.x, inactiveTowerY, transform.position.z);
-        isDestroyed = true;
+        state = PillarState.Inactive;
+    }
+
+    private void spawnDotZone() {
+        Vector3 pillarMiddle = new Vector3(transform.position.x + middleOffset, 0.3f, transform.position.z - middleOffset);
+        Vector3 zonePosition = pillarMiddle;
+        GameObject dotZone = Instantiate(dotZonePrefab, zonePosition, Quaternion.identity);
+        dotZone.GetComponent<PillarDOTController>().setPillar(this);
     }
 }
+
