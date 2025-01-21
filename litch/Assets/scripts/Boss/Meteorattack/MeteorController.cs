@@ -15,7 +15,7 @@ public class MeteorController : MonoBehaviour
 
     void Start()
     {
-        spawnLocation = transform.position;
+        spawnLocation = new Vector3(transform.position.x, transform.position.y + -1f, transform.position.z);
         playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
         rb = GetComponent<Rigidbody>();
 
