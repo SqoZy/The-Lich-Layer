@@ -7,18 +7,19 @@ public class HitmarkerController : MonoBehaviour
     private float displayTime = 0.1f;
     private Coroutine displayHitmarkerCoroutine;
 
-    private void Start() {
-        hitmarker.SetActive(false);
-    }
+    private void Start() => hitmarker.SetActive(false);
 
-    private IEnumerator StartHitmarker() {
+
+    private IEnumerator StartHitmarker()
+    {
         hitmarker.SetActive(true);
         yield return new WaitForSeconds(displayTime);
         hitmarker.SetActive(false);
         displayHitmarkerCoroutine = null;
     }
 
-    public void ShowHitmarker() {
+    public void ShowHitmarker()
+    {
         if (displayHitmarkerCoroutine != null) StopCoroutine(displayHitmarkerCoroutine);
         displayHitmarkerCoroutine = StartCoroutine(StartHitmarker());
     }

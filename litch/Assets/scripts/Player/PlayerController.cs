@@ -22,13 +22,11 @@ public class PlayerController : MonoBehaviour
     private const float groundCheckDistanceMultiplier = 0.5f;
     private const float groundCheckOffset = 0.2f;
 
-
     [Header("Jumping")]
     [SerializeField] private float jumpForce;
     [SerializeField] private float jumpCooldown;
     [SerializeField] private float airMultiplier;
     private bool canJump;
-
 
     [Header("Health")]
     private readonly float maxHealth = 100;
@@ -48,11 +46,14 @@ public class PlayerController : MonoBehaviour
     private Vector3 moveDirection;
     public static Action shootInput;
     public static Action reloadInput;
+    public static Action aimInput;
     public static Action<InputValue> switchWeaponInput;
     public static Action<float> SendSpeed;
+    public static Action<bool> OnPlayerJumpOrLand;
     private PlayerControls playerControls;
     private BossController boss;
     private Vector3 movementForce;
+    private PlayerSound playerSound;
 
     private void Awake()
     {
@@ -72,9 +73,10 @@ public class PlayerController : MonoBehaviour
         isDashing = false;
 
         curHealth = maxHealth;
-        healthManager = FindObjectOfType<HealthManager>();
 
+        healthManager = FindObjectOfType<HealthManager>();
         boss = GameObject.Find("Boss").GetComponent<BossController>();
+        playerSound = GetComponentInChildren<PlayerSound>();
     }
 
     private void Update()
@@ -85,8 +87,11 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        bool wasGrounded = isGrounded;
         isGrounded = IsGrounded();
         MovePlayer();
+
+        if (!wasGrounded && isGrounded) OnPlayerJumpOrLand?.Invoke(false); // Trigger the land event with false
     }
 
     public void TakeDamage(float damage)
@@ -104,10 +109,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private bool IsGrounded()
-    {
-        return Physics.Raycast(transform.position, Vector3.down, playerHeight * groundCheckDistanceMultiplier + groundCheckOffset, groundLayer);
-    }
+    private bool IsGrounded() => Physics.Raycast(transform.position, Vector3.down, playerHeight * groundCheckDistanceMultiplier + groundCheckOffset, groundLayer);
 
     private void MovePlayer()
     {
@@ -116,10 +118,18 @@ public class PlayerController : MonoBehaviour
         movementForce = moveDirection.normalized * moveSpeed * movementForceMultiplier;
 
         if (isGrounded)
+        {
             playerRigidbody.AddForce(movementForce);
-        else if (!isGrounded)
+            if (moveInput != Vector2.zero) playerSound.PlayRunningSound();
+            else playerSound.StopRunningSound();
+        }
+        else
+        {
             playerRigidbody.AddForce(movementForce * airMultiplier);
+            playerSound.StopRunningSound();
+        }
     }
+
     private void SpeedControl()
     {
         if (isDashing) return;
@@ -133,6 +143,7 @@ public class PlayerController : MonoBehaviour
         if (isGrounded) playerRigidbody.drag = groundDrag;
         else playerRigidbody.drag = 0;
     }
+
     private void OnJump()
     {
         if (canJump && isGrounded)
@@ -140,19 +151,22 @@ public class PlayerController : MonoBehaviour
             playerRigidbody.velocity = new Vector3(playerRigidbody.velocity.x, 0f, playerRigidbody.velocity.z);
             playerRigidbody.AddForce(Vector2.up * jumpForce, ForceMode.Impulse);
             canJump = false;
+            OnPlayerJumpOrLand?.Invoke(true); // Trigger the jump event with true
             Invoke(nameof(ResetJump), jumpCooldown);
         }
     }
 
     private void ResetJump() => canJump = true;
-
-    private void OnDash()
-    {
-        if (canDash) StartCoroutine(Dash());
-    }
+    private void OnMove(InputValue inputvalue) => moveInput = inputvalue.Get<Vector2>();
+    private void OnShoot() => shootInput?.Invoke();
+    private void OnReload() => reloadInput?.Invoke();
+    private void OnSwitchWeapon(InputValue value) => switchWeaponInput?.Invoke(value);
+    private void OnAim() => aimInput?.Invoke();
+    private void OnDash() => _ = canDash ? StartCoroutine(Dash()) : null;
 
     private IEnumerator Dash()
     {
+        playerSound.StopRunningSound();
         canDash = false;
         isDashing = true;
         playerRigidbody.useGravity = false;
@@ -168,23 +182,6 @@ public class PlayerController : MonoBehaviour
         canDash = true;
     }
 
-    private void OnMove(InputValue inputvalue) => moveInput = inputvalue.Get<Vector2>();
-
-    private void OnShoot()
-    {
-        shootInput?.Invoke();
-    }
-
-    private void OnReload()
-    {
-        reloadInput?.Invoke();
-    }
-
-    private void OnSwitchWeapon(InputValue value)
-    {
-        switchWeaponInput?.Invoke(value);
-    }
-
     private void AnimationControl()
     {
         float speed = new Vector3(playerRigidbody.velocity.x, 0, playerRigidbody.velocity.z).magnitude;
@@ -194,7 +191,6 @@ public class PlayerController : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Boss"))
-            boss.FightStarted = true;
+        if (other.CompareTag("Boss")) boss.FightStarted = true;
     }
 }

@@ -2,12 +2,22 @@ using UnityEngine;
 
 public class GunSound : MonoBehaviour
 {
-    [SerializeField] private AudioSource src; // The PlayerSound component
-    [SerializeField] private AudioClip shot; // The sound that plays when the gun is shot
+    [SerializeField] private AudioSource src; // This plays the sound
+    [SerializeField] private AudioClip shot;
+    [SerializeField] private AudioClip emptyMag;
+    [SerializeField] private AudioClip reload;
 
-    public void PlayShotSound() // Method for playing the shot sound
+    public void PlayShotSound() => src.PlayOneShot(shot); // Play the shot sound without cutting off previous sounds
+
+    public void PlayReloadSound()
     {
-        src.clip = shot; // Set the clip of the audio source to the shot sound
-        src.Play(); // Play the audio source
+        src.clip = reload;
+        src.Play();
+    }
+
+    public void PlayEmptyMagSound()
+    {
+        src.clip = emptyMag;
+        src.Play();
     }
 }

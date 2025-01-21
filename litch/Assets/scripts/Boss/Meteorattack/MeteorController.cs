@@ -9,20 +9,24 @@ public class MeteorController : MonoBehaviour
     private Rigidbody rb;
     private Vector3 spawnLocation;
     private GameObject hitWarning;
+    private CameraShake cameraShake;
     private float arcHeight = 5f;
     private float floorheight = 0.3f;
+    private float circleOffset = 1f;
     private bool destroyed = false;
 
     void Start()
     {
-        spawnLocation = transform.position;
+        spawnLocation = new Vector3(transform.position.x, transform.position.y - circleOffset, transform.position.z);
         playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
         rb = GetComponent<Rigidbody>();
+        cameraShake = FindObjectOfType<CameraShake>();
 
         CalculateThrow();
     }
 
-    void CalculateThrow() {
+    void CalculateThrow()
+    {
         Vector3 targetPosition = playerTransform.position;
 
         Vector3 arcVelocity = CalculateArcVelocity(targetPosition, arcHeight);
@@ -32,7 +36,8 @@ public class MeteorController : MonoBehaviour
         hitWarning = Instantiate(hitWarningPrefab, hitWarningPosition, Quaternion.identity);
     }
 
-    Vector3 CalculateArcVelocity(Vector3 target, float height) {
+    Vector3 CalculateArcVelocity(Vector3 target, float height)
+    {
         float gravity = Physics.gravity.y; //Get gravity value.
 
         float displacementY = target.y - spawnLocation.y; //Calculate vertical distance between spawn and target locations.
@@ -50,20 +55,15 @@ public class MeteorController : MonoBehaviour
         if (destroyed) return;
         if (collision.collider.CompareTag("Orb")) return;
 
+        cameraShake.ShakeScreen();
         if (collision.collider.CompareTag("Ground"))
         {
             Vector3 shockwavePosition = new Vector3(transform.position.x, floorheight, transform.position.z);
             Instantiate(shockwavePrefab, shockwavePosition, shockwavePrefab.transform.rotation);
             destroyed = true;
         }
-        else if (collision.collider.CompareTag("Player"))
-        {
-            collision.collider.GetComponent<PlayerController>().TakeDamage(999);
-        }
-        else if (collision.collider.CompareTag("Pillar"))
-        {
-            collision.collider.GetComponent<PillarController>().DestroyPillar();
-        }
+        else if (collision.collider.CompareTag("Player")) collision.collider.GetComponent<PlayerController>().TakeDamage(999);
+        else if (collision.collider.CompareTag("Pillar")) collision.collider.GetComponent<PillarController>().DestroyPillar();
 
         DestroyMeteor();
     }

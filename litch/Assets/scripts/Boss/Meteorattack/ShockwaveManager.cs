@@ -1,17 +1,25 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class ShockwaveManager : MonoBehaviour
 {
+    [SerializeField] private GameObject visibleShockwavePrefab;
+
     private GameObject player;
     private PlayerController playerController;
     private ParticleSystem shockwave;
+    
     private int shockwaveDamage = 10;
     private bool playerHit = false;
+    private float despawnTimer = 1.2f;
 
-    void Start()
-    {
+    void Awake() {
+        GameObject visibleShockwaveObject = Instantiate(visibleShockwavePrefab, transform.position, transform.rotation);
+
+        Destroy(visibleShockwaveObject, despawnTimer);
+        Destroy(gameObject, despawnTimer);
+    }
+
+    void Start() {
         shockwave = GetComponent<ParticleSystem>();
 
         player = GameObject.FindGameObjectWithTag("Player");
