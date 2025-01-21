@@ -12407,6 +12407,7 @@ GameObject:
   m_Component:
   - component: {fileID: 829240130}
   - component: {fileID: 829240129}
+  - component: {fileID: 829240131}
   m_Layer: 0
   m_Name: UI Objects
   m_TagString: Untagged
@@ -12444,6 +12445,19 @@ Transform:
   - {fileID: 1939137245}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &829240131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 829240128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bd7ca65768c50046bff630d82cc1d4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  crosshair: {fileID: 420089836}
 --- !u!1 &834303269
 GameObject:
   m_ObjectHideFlags: 0
