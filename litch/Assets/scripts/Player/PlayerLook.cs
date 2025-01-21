@@ -3,7 +3,8 @@ using UnityEngine;
 public class PlayerLook : MonoBehaviour
 {
     [SerializeField]
-    private float mouseSensitivity = 1000f;
+    private float mouseSensitivity = 1f;
+    private float sensMultiplier = 0.025f;
 
     [SerializeField] private Transform playerBody;
 
@@ -18,10 +19,10 @@ public class PlayerLook : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
-        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
-        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
+        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * sensMultiplier;
+        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * sensMultiplier;
 
         xRotation -= mouseY;
         xRotation = Mathf.Clamp(xRotation, -90f, 90f);
