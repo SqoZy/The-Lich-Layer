@@ -7,6 +7,7 @@ public class HealthManager : MonoBehaviour
     public VisualElement playerBarFull;
     public VisualElement bossBarFull;
     public VisualElement BloodFlash;
+    public VisualElement HealFlash;
     private readonly float playerMaxHealth = 100f;
     private readonly float bossMaxHealth = 100f;
     private readonly float playerHealthSize = 75f;
@@ -25,6 +26,7 @@ public class HealthManager : MonoBehaviour
         playerBarFull = root.Q<VisualElement>("PlayerHealth");
         bossBarFull = root.Q<VisualElement>("BossHealth");
         BloodFlash = root.Q<VisualElement>("BloodFlash");
+        HealFlash = root.Q<VisualElement>("HealFlash");
     }
 
     public void TakeDamage(bool isPlayer, float damage)
@@ -33,7 +35,8 @@ public class HealthManager : MonoBehaviour
         {
             playerCurrentHealth -= damage;
             UpdatePlayerHealthBar();
-            FlashRed();
+            if (damage > 0) FlashRed();
+            else FlashGreen();
         }
         else 
         {
@@ -55,6 +58,22 @@ public class HealthManager : MonoBehaviour
         while (BloodFlash.style.opacity.value > 0f)
         {
             BloodFlash.style.opacity = BloodFlash.style.opacity.value - 0.01f;
+            yield return new WaitForSeconds(0.01f);
+        }
+    }
+    private void FlashGreen()
+    {
+        HealFlash.style.opacity = 0.5f;
+        StopCoroutine(ResetHealFlash());
+        StartCoroutine(ResetHealFlash());
+    }
+
+    private IEnumerator ResetHealFlash()
+    {
+        yield return new WaitForSeconds(0.5f);
+        while (HealFlash.style.opacity.value > 0f)
+        {
+            HealFlash.style.opacity = HealFlash.style.opacity.value - 0.01f;
             yield return new WaitForSeconds(0.01f);
         }
     }

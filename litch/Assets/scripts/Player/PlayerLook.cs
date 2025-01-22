@@ -3,7 +3,7 @@ using UnityEngine;
 public class PlayerLook : MonoBehaviour
 {
     [SerializeField]
-    private float mouseSensitivity = 1f;
+    private float mouseSensitivity = 0.5f;
     private float sensMultiplier = 0.025f;
 
     [SerializeField] private Transform playerBody;
