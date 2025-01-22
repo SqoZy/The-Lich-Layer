@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Ak-74m
   m_EditorClassIdentifier: 
   name: Ak-74m
-  damage: 20
+  damage: 5
   maxDistance: 200
   fireRate: 500
   drawTime: 0.65
   semiAutomatic: 1
-  currentAmmo: 30
+  currentAmmo: 19
   magSize: 30
-  totalAmmo: 78
+  totalAmmo: 90
   startingAmmo: 90
   reloadTime: 3.5
   reloading: 0

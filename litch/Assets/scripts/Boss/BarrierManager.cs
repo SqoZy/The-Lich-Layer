@@ -25,20 +25,27 @@ public class BarrierManager : MonoBehaviour
         }
 
         boss = GameObject.Find("Boss").GetComponent<BossController>();
+        ActivateBarrier();
     }
 
     public void DeactivateSummoner(GameObject summoner)
     {
         int index = System.Array.IndexOf(barrierSummoners, summoner);
-        barrierSummoners[index].SetActive(false);
-        if (!CheckSummoners()) DeactivateBarrier();
+        if (index != -1)
+        {
+            barrierSummoners[index].SetActive(false);
+        }
+        if (!CheckSummoners())
+        {
+            DeactivateBarrier();
+        }
     }
 
-    private bool CheckSummoners() 
+    public bool CheckSummoners() 
     {
         foreach (GameObject summoner in barrierSummoners)
         {
-            if (summoner.activeInHierarchy == true && summoner.transform.position.y >= 1)
+            if (summoner.activeInHierarchy && summoner.transform.position.y >= 1)
             {
                 return true;
             }
@@ -58,6 +65,7 @@ public class BarrierManager : MonoBehaviour
     public void ActivateBarrier()
     {
         if (!CheckSummoners()) return;
+
         foreach (GameObject part in barrierParts)
         {
             part.SetActive(true);

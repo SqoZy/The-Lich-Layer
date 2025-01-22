@@ -5,7 +5,7 @@ public class ArrowController : MonoBehaviour
     private Rigidbody rb;
     private GameObject player;
     private readonly float speed = 50.0f;
-    private readonly float damage = 10;
+    private readonly float damage = 5;
 
     private void Start()
     {
