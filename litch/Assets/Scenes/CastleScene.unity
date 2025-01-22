@@ -19374,6 +19374,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -6.4
       objectReference: {fileID: 0}
+    - target: {fileID: 8857231214551178196, guid: 32c19f6bb8517454f9809371e7ed4885, type: 3}
+      propertyPath: m_TagString
+      value: BossTrigger
+      objectReference: {fileID: 0}
     - target: {fileID: 9139379525573452621, guid: 32c19f6bb8517454f9809371e7ed4885, type: 3}
       propertyPath: meteorPrefab
       value: 

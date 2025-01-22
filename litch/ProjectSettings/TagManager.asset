@@ -12,6 +12,7 @@ TagManager:
   - Tower
   - Orb
   - Meteor
+  - BossTrigger
   layers:
   - Default
   - TransparentFX
