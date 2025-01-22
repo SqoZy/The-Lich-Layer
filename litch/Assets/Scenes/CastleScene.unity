@@ -762,7 +762,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8950414734637078764, guid: 70f49878e97d7ee459982bf6977ecf9c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 34.07
+      value: 13.15
       objectReference: {fileID: 0}
     - target: {fileID: 8950414734637078764, guid: 70f49878e97d7ee459982bf6977ecf9c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3439,7 +3439,7 @@ Transform:
   m_GameObject: {fileID: 295159730}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 409.43893, y: 10.4, z: 32.672047}
+  m_LocalPosition: {x: 409.43893, y: 0, z: 32.672047}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -5115,7 +5115,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4261151460151892403, guid: b0780a771209e2348ae0da2c1b737200, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 34.1
+      value: 12.86
       objectReference: {fileID: 0}
     - target: {fileID: 4261151460151892403, guid: b0780a771209e2348ae0da2c1b737200, type: 3}
       propertyPath: m_LocalPosition.z
@@ -5272,6 +5272,10 @@ PrefabInstance:
     - target: {fileID: 7330628948611724298, guid: b0780a771209e2348ae0da2c1b737200, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8065100000936504360, guid: b0780a771209e2348ae0da2c1b737200, type: 3}
+      propertyPath: m_TagString
+      value: BossTrigger
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -14880,7 +14884,7 @@ Transform:
   m_GameObject: {fileID: 950714860}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -204.71947, y: 5.626464, z: -16.336023}
+  m_LocalPosition: {x: -204.71947, y: 0, z: -16.336023}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -22283,7 +22287,7 @@ Transform:
   m_GameObject: {fileID: 1951427251}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -204.71947, y: 5.626464, z: -16.336023}
+  m_LocalPosition: {x: -204.71947, y: 0, z: -16.336023}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
