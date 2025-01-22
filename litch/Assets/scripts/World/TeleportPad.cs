@@ -8,7 +8,6 @@ public class TeleportPad : MonoBehaviour
     {
         if (collision.collider.CompareTag("Player"))
         {
-            Console.WriteLine("Teleporting to CastleScene");
             SceneManager.LoadScene("CastleScene", LoadSceneMode.Single);
         }
     }

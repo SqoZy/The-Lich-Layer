@@ -103,9 +103,18 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            SceneManager.LoadScene("GameEnd", LoadSceneMode.Single);
-            Cursor.visible = true;
-            Cursor.lockState = CursorLockMode.None;
+            if (SceneManager.GetActiveScene().name == "CastleScene") 
+            {
+                SceneManager.LoadScene("GameEndCastle", LoadSceneMode.Single);
+                Cursor.visible = true;
+                Cursor.lockState = CursorLockMode.None;
+            }
+            else if (SceneManager.GetActiveScene().name == "CaveScene")
+            {
+                SceneManager.LoadScene("GameEndCave", LoadSceneMode.Single);
+                Cursor.visible = true;
+                Cursor.lockState = CursorLockMode.None;
+            }        
         }
     }
 

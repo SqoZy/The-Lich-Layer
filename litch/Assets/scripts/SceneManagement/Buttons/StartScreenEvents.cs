@@ -8,7 +8,7 @@ public class StartScreenEvents : MonoBehaviour
     private UIDocument _document;
     private List<Button> _menuButtons = new List<Button>();
     private AudioSource _audioSource;
-
+    public string sceneName = "CaveScene";
     private void Awake()
     {
         _audioSource = GetComponent<AudioSource>();
@@ -60,7 +60,7 @@ public class StartScreenEvents : MonoBehaviour
 
     private void OnContinueClick()
     {
-        SceneManager.LoadScene("StartScene", LoadSceneMode.Single);
+        SceneManager.LoadScene(sceneName, LoadSceneMode.Single);
     }
 
     private void OnExitClick()
