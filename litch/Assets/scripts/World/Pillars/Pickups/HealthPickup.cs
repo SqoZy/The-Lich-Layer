@@ -1,6 +1,8 @@
 using UnityEngine;
 
 class HealthPickup : MonoBehaviour {
+
+    [SerializeField] private GameObject HealCirclePrefab;
     
     private HealthManager healthManager;
     private int healAmount = 20;
@@ -14,8 +16,15 @@ class HealthPickup : MonoBehaviour {
             if (healthManager != null) {
                 Debug.Log("Healing player for " + healAmount + " health");
                 healthManager.TakeDamage(true, -healAmount);
-                Destroy(gameObject);
+                SpawnCircle();
             }
         }
+    }
+
+    private void SpawnCircle() {
+        GameObject healingCircle = Instantiate(HealCirclePrefab, transform.position, Quaternion.identity);
+
+        Destroy(healingCircle, 1f);
+        Destroy(gameObject);
     }
 }
