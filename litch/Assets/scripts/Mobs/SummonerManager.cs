@@ -9,6 +9,7 @@ public class SummonerManager : MobManager
     private LineRenderer lineRenderer;
     private Animator summonerAnimator;
     public Vector3 respawnLocation;
+    public GameObject roomMobs;
     protected override void Start()
     {
         barrierManager = GetComponentInParent<BarrierManager>();
@@ -18,7 +19,7 @@ public class SummonerManager : MobManager
         lineRenderer = GetComponent<LineRenderer>();
         lineRenderer.SetPosition(1, target.position);
         lineRenderer.useWorldSpace = true;
-        lineRenderer.SetPosition(0, transform.position);
+        lineRenderer.SetPosition(0, transform.position + Vector3.up * 2);
     }
 
     protected override void Die()
@@ -26,13 +27,23 @@ public class SummonerManager : MobManager
         respawnLocation = transform.position;
         summonerAnimator.SetBool("death", true);
         StartCoroutine(DieCoroutine());
-
-
     }
 
     protected IEnumerator DieCoroutine()
     {
         yield return new WaitForSeconds(DeathAnimation);
+        if (roomMobs != null)
+        {
+            foreach (Transform child in roomMobs.transform)
+            {
+                ZombieManager zombieManager = child.GetComponent<ZombieManager>();
+                SkeletonManager skeletonManager = child.GetComponent<SkeletonManager>();
+                if (zombieManager != null) zombieManager.enabled = true;   
+                else if (skeletonManager != null) skeletonManager.enabled = true;
+                Animator animator = child.GetComponent<Animator>();
+                animator.enabled = true;
+            }
+        }
         barrierManager.DeactivateSummoner(gameObject);
         Invoke("Respawn", respawnTime);
     }
@@ -51,7 +62,10 @@ public class SummonerManager : MobManager
         Debug.Log("barrier activated");
         summonerAnimator.SetBool("death", false);
         summonerAnimator.SetBool("reviving", false);
-        barrierManager.ActivateBarrier();
+        if (barrierManager != null && barrierManager.CheckSummoners())
+        {
+            barrierManager.ActivateBarrier();
+        }
     }
 
     protected override void Move()

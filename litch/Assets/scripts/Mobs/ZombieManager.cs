@@ -14,7 +14,7 @@ public class ZombieManager : MobManager
         zombieAnimator = GetComponent<Animator>();
         base.Start();
         currentSpeed = speed;
-        health = 100;
+        health = 35;
     }
 
     private void OnCollisionEnter(Collision collision)

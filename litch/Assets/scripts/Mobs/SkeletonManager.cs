@@ -18,7 +18,7 @@ public class SkeletonManager : MobManager
         archerAnimator = GetComponent<Animator>();
         base.Start();
         currentSpeed = speed;
-        health = 50;
+        health = 20;
     }
 
     protected override void Update()

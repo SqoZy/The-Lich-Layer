@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: Pistol
   m_EditorClassIdentifier: 
   name: Pistol
-  damage: 10
+  damage: 2
   maxDistance: 100
   fireRate: 150
   drawTime: 0
+  semiAutomatic: 0
   currentAmmo: 20
   magSize: 20
   totalAmmo: 60
