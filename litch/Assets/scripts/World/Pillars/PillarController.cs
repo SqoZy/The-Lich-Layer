@@ -14,9 +14,15 @@ public class PillarController : MonoBehaviour
 
     public PillarState state = PillarState.Active;
 
+    private PickupController pickupController;
     private float activeTowerY = 0f;
     private float inactiveTowerY = -9f;
     private float middleOffset = 1f;
+
+    void Start()
+    {
+        pickupController = FindObjectOfType<PickupController>();
+    }
 
 
     public IEnumerator RespawnPillar() {
@@ -33,6 +39,10 @@ public class PillarController : MonoBehaviour
         if (state != PillarState.Active) return;
         transform.position = new Vector3(transform.position.x, inactiveTowerY, transform.position.z);
         state = PillarState.Inactive;
+
+        Vector3 pickupPosition = new Vector3(transform.position.x, 0, transform.position.z);
+        pickupController.SpawnPickup(pickupPosition, PickupController.PickupType.Health);
+        pickupController.SpawnPickup(pickupPosition, PickupController.PickupType.Ammo);
     }
 
     private void spawnDotZone() {

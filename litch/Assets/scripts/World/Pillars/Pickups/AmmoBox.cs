@@ -2,7 +2,9 @@ using UnityEngine;
 
 public class AmmoBox : MonoBehaviour
 {
-    [SerializeField] private int ammoAmount = 30; // Amount of ammo to add
+    [SerializeField] private GameObject ammoEffectPrefab;
+
+    private int ammoAmount = 30; // Amount of ammo to add
 
     private void OnTriggerEnter(Collider other)
     {
@@ -12,8 +14,15 @@ public class AmmoBox : MonoBehaviour
             if (gun != null) // Check if the Gun component is found
             {
                 gun.AddAmmo(ammoAmount); // Add ammo to the player's gun
-                Destroy(gameObject); // Destroy the ammo box
+                SpawnEffect();
             }
         }
+    }
+
+    private void SpawnEffect() {
+        GameObject effect = Instantiate(ammoEffectPrefab, transform.position, Quaternion.identity);
+
+        Destroy(effect, 0.25f);
+        Destroy(gameObject);
     }
 }
