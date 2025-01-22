@@ -34,6 +34,7 @@ public class HealthManager : MonoBehaviour
         if (isPlayer) 
         {
             playerCurrentHealth -= damage;
+            if (playerCurrentHealth > playerMaxHealth) playerCurrentHealth = playerMaxHealth;
             UpdatePlayerHealthBar();
             if (damage > 0) FlashRed();
             else FlashGreen();
