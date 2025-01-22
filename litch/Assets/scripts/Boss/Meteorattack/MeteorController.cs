@@ -4,12 +4,14 @@ public class MeteorController : MonoBehaviour
 {
     [SerializeField] private GameObject hitWarningPrefab;
     [SerializeField] private GameObject shockwavePrefab;
+    [SerializeField] private AudioClip meteorSound;
 
     private Transform playerTransform;
     private Rigidbody rb;
     private Vector3 spawnLocation;
     private GameObject hitWarning;
     private CameraShake cameraShake;
+    private AudioSource audioSource;
     private float arcHeight = 5f;
     private float floorheight = 0.3f;
     private float circleOffset = 1f;
@@ -19,6 +21,7 @@ public class MeteorController : MonoBehaviour
     {
         spawnLocation = new Vector3(transform.position.x, transform.position.y - circleOffset, transform.position.z);
         playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
+        audioSource = playerTransform.Find("AudioSource").GetComponent<AudioSource>();
         rb = GetComponent<Rigidbody>();
         cameraShake = FindObjectOfType<CameraShake>();
 
@@ -70,6 +73,8 @@ public class MeteorController : MonoBehaviour
 
     private void DestroyMeteor()
     {
+        audioSource.PlayOneShot(meteorSound);
+
         Destroy(hitWarning);
         Destroy(gameObject);
     }

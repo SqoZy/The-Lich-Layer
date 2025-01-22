@@ -149,3 +149,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitWarningPrefab: {fileID: 4939713957818770359, guid: a6159065f2270a64ab1102ceb9c3c4ce, type: 3}
   shockwavePrefab: {fileID: 7990430142865310184, guid: 206a150e0f80ccd42b2f50812e777c83, type: 3}
+  meteorSound: {fileID: 8300000, guid: dc9382607d0238e4aad9b85ec030cc47, type: 3}
