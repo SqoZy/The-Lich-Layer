@@ -9,10 +9,12 @@ public class PillarDOTController : MonoBehaviour
     private PlayerController player;
     private GameObject visibleZone;
 
+    private float currentRadius = 0.5f;
+    private float visibleCurrentRadius = 0.25f;
     private float startingRadius = 30f;
-    private float endingRadius = 3f;
+    private float endingRadius = 0.5f;
     private float visibleStartingRadius = 12f;
-    private float visibleEndingRadius = 1.2f;
+    private float visibleEndingRadius = 0.25f;
     private float waitBetweenRadiusDecrease = 0.05f;
     private float sizeDecreaseRate = 0.1f;
     private float visibleSizeDecreaseRate;
@@ -20,6 +22,8 @@ public class PillarDOTController : MonoBehaviour
 
     void Awake() {
         visibleZone = Instantiate(visibleZonePrefab, transform.position, Quaternion.identity);
+        transform.localScale = new Vector3(currentRadius, 0.01f, currentRadius);
+        visibleZone.transform.localScale = new Vector3(visibleCurrentRadius, 0.01f, visibleCurrentRadius);
     }
 
     void Start()
@@ -27,11 +31,24 @@ public class PillarDOTController : MonoBehaviour
         player = FindObjectOfType<PlayerController>();
 
         CalculateRates();
-        StartCoroutine(DecreaseRadius());
+        StartCoroutine(IncreaseRadius());
     }
 
     public void setPillar(PillarController pillar) {
         pillarParent = pillar;
+    }
+
+    private IEnumerator IncreaseRadius() {
+        while (currentRadius < startingRadius) {
+            currentRadius += sizeDecreaseRate;
+            visibleCurrentRadius += visibleSizeDecreaseRate;
+
+            transform.localScale = new Vector3(currentRadius, 0.01f, currentRadius);
+            visibleZone.transform.localScale = new Vector3(visibleCurrentRadius, 0.01f, visibleCurrentRadius);
+
+            yield return new WaitForSeconds(waitBetweenRadiusDecrease);
+        }
+        StartCoroutine(DecreaseRadius());
     }
 
     private IEnumerator DecreaseRadius()
