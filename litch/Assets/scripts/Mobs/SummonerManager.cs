@@ -4,7 +4,7 @@ using System.Collections;
 public class SummonerManager : MobManager
 {
     BarrierManager barrierManager;
-    private readonly float respawnTime = 10f;
+    private readonly float respawnTime = 15f;
     private readonly float DeathAnimation = 2.1f;
     private LineRenderer lineRenderer;
     private Animator summonerAnimator;
@@ -59,7 +59,6 @@ public class SummonerManager : MobManager
     private IEnumerator RespawnCoroutine()
     {
         yield return new WaitForSeconds(respawnTime);
-        Debug.Log("barrier activated");
         summonerAnimator.SetBool("death", false);
         summonerAnimator.SetBool("reviving", false);
         if (barrierManager != null && barrierManager.CheckSummoners())

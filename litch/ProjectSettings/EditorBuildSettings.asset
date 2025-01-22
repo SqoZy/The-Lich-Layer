@@ -12,13 +12,13 @@ EditorBuildSettings:
     path: Assets/Scenes/StartScene.unity
     guid: 1c06b262aa5e98b41a836d20a2f080d0
   - enabled: 1
-    path: Assets/Scenes/GameEnd.unity
-    guid: 21008519ef2cb1e43aaaf468474de0c3
-  - enabled: 1
     path: Assets/Scenes/CaveScene.unity
     guid: cf44805143e331148b591529121c7dbf
   - enabled: 1
     path: Assets/Scenes/CastleScene.unity
     guid: 5e0c51ca123a60c468bb465d9bded149
+  - enabled: 1
+    path: Assets/Scenes/GameEnd.unity
+    guid: 21008519ef2cb1e43aaaf468474de0c3
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 8c98cdeb9098d4e4cb39da13624d6649, type: 2}

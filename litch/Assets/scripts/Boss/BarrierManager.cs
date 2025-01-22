@@ -10,7 +10,6 @@ public class BarrierManager : MonoBehaviour
     void Start()
     {
         barrierTriggers = transform.Find("BarrierSummoners").gameObject;
-
         barrierSummoners = new GameObject[barrierTriggers.transform.childCount];
         for (int i = 0; i < barrierTriggers.transform.childCount; i++)
         {
@@ -34,6 +33,7 @@ public class BarrierManager : MonoBehaviour
         if (index != -1)
         {
             barrierSummoners[index].SetActive(false);
+            CheckSummoners();
         }
         if (!CheckSummoners())
         {
