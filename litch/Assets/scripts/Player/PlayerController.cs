@@ -191,6 +191,6 @@ public class PlayerController : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Boss")) boss.FightStarted = true;
+        if (other.CompareTag("BossTrigger")) boss.FightStarted = true;
     }
 }
