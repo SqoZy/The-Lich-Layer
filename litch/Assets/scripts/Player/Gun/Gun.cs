@@ -241,11 +241,11 @@ public class Gun : MonoBehaviour
 
     private void HandleJumpOrLand(bool isJumping)
     {
-        if (isJumping)
-        {
-            gunAnimator.SetTrigger("startJumping");
-            gunAnimator.SetBool("jumping", true);
-        }
-        else gunAnimator.SetBool("jumping", false);
+        // if (isJumping)
+        // {
+        //     gunAnimator.SetTrigger("startJumping");
+        //     gunAnimator.SetBool("jumping", true);
+        // }
+        // else gunAnimator.SetBool("jumping", false);
     }
 }
