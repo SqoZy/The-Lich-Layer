@@ -14,7 +14,6 @@ class HealthPickup : MonoBehaviour {
     private void OnTriggerEnter(Collider other) {
         if (other.CompareTag("Player")) {
             if (healthManager != null) {
-                Debug.Log("Healing player for " + healAmount + " health");
                 healthManager.TakeDamage(true, -healAmount);
                 SpawnCircle();
             }
