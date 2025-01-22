@@ -26,18 +26,19 @@ public class PillarController : MonoBehaviour
 
 
     public IEnumerator RespawnPillar() {
+        spawnDotZone();
+        state = PillarState.HasZone;
         while (transform.position.y < activeTowerY) {
-            transform.position = new Vector3(transform.position.x, transform.position.y + 0.1f, transform.position.z);
+            transform.position = new Vector3(transform.position.x, transform.position.y + 0.06f, transform.position.z);
             yield return new WaitForSeconds(0.1f);
         }
-        state = PillarState.HasZone;
-        spawnDotZone();
     }
 
     public void DestroyPillar()
     {
         if (state != PillarState.Active) return;
         transform.position = new Vector3(transform.position.x, inactiveTowerY, transform.position.z);
+        
         state = PillarState.Inactive;
 
         Vector3 pickupPosition = new Vector3(transform.position.x, 0, transform.position.z);

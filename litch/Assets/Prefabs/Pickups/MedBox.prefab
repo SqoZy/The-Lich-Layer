@@ -152,6 +152,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HealCirclePrefab: {fileID: 7986504087968017091, guid: 12a56ee4630040c4eb17ae9707ed4cef, type: 3}
+  healSound: {fileID: 8300000, guid: cbe8502a212bd2a418a1512cdcc7965e, type: 3}
 --- !u!1 &163350
 GameObject:
   m_ObjectHideFlags: 0

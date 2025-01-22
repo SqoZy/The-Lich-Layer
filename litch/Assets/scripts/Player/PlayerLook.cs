@@ -4,7 +4,7 @@ public class PlayerLook : MonoBehaviour
 {
     [SerializeField]
     private float mouseSensitivity = 0.5f;
-    private float sensMultiplier = 0.025f;
+    private float sensMultiplier = 0.0075f;
 
     [SerializeField] private Transform playerBody;
 
@@ -19,7 +19,7 @@ public class PlayerLook : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
     }
 
-    private void FixedUpdate()
+    private void Update()
     {
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * sensMultiplier;
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * sensMultiplier;

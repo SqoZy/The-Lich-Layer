@@ -3,8 +3,17 @@ using UnityEngine;
 public class AmmoBox : MonoBehaviour
 {
     [SerializeField] private GameObject ammoEffectPrefab;
+    [SerializeField] private AudioClip ammoSound;
 
     private int ammoAmount = 30; // Amount of ammo to add
+    private AudioSource audioSource;
+
+    private void Start()
+    {
+        GameObject player = GameObject.FindGameObjectWithTag("Player"); // Find the player
+        Transform audioSourceTransform = player.transform.Find("PickupSounds"); // Find the audio source
+        audioSource = audioSourceTransform.GetComponent<AudioSource>(); // Get the audio source component
+    }
 
     private void OnTriggerEnter(Collider other)
     {
@@ -14,6 +23,7 @@ public class AmmoBox : MonoBehaviour
             if (gun != null) // Check if the Gun component is found
             {
                 gun.AddAmmo(ammoAmount); // Add ammo to the player's gun
+                audioSource.PlayOneShot(ammoSound); // Play the ammo sound
                 SpawnEffect();
             }
         }
