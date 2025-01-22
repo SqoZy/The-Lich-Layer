@@ -187,7 +187,7 @@ public class Gun : MonoBehaviour
             }
             if (hitInfo.transform.CompareTag("Boss"))
             {
-                bossController.TakeDamage(10);
+                bossController.TakeDamage(1);
                 hitmarkerController.ShowHitmarker();
             }
         }
