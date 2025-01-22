@@ -13,7 +13,7 @@ public class MeteorController : MonoBehaviour
     private CameraShake cameraShake;
     private AudioSource audioSource;
     private float arcHeight = 5f;
-    private float floorheight = 0.3f;
+    private float floorheight = 11.45f;
     private float circleOffset = 1f;
     private bool destroyed = false;
 

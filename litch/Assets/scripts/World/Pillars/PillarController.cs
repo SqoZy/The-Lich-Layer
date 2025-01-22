@@ -15,9 +15,10 @@ public class PillarController : MonoBehaviour
     public PillarState state = PillarState.Active;
 
     private PickupController pickupController;
-    private float activeTowerY = 0f;
-    private float inactiveTowerY = 11.3f;
+    private float activeTowerY = 11.25f;
+    private float inactiveTowerY = 2.5f;
     private float middleOffset = 1f;
+    private float THISISACTUALLYZERO = 11.35f;
 
     void Start()
     {
@@ -27,7 +28,7 @@ public class PillarController : MonoBehaviour
 
     public IEnumerator RespawnPillar()
     {
-        spawnDotZone();
+        SpawnDotZone();
         state = PillarState.HasZone;
         while (transform.position.y < activeTowerY)
         {
@@ -43,14 +44,14 @@ public class PillarController : MonoBehaviour
         transform.position = new Vector3(transform.position.x, inactiveTowerY, transform.position.z);
         state = PillarState.Inactive;
 
-        Vector3 pickupPosition = new Vector3(transform.position.x, transform.position.y, transform.position.z);
+        Vector3 pickupPosition = new Vector3(transform.position.x, 11.1f, transform.position.z);
         pickupController.SpawnPickup(pickupPosition, PickupController.PickupType.Health);
         pickupController.SpawnPickup(pickupPosition, PickupController.PickupType.Ammo);
     }
 
-    private void spawnDotZone()
+    private void SpawnDotZone()
     {
-        Vector3 pillarMiddle = new Vector3(transform.position.x + middleOffset, transform.position.y, transform.position.z - middleOffset);
+        Vector3 pillarMiddle = new Vector3(transform.position.x + middleOffset, THISISACTUALLYZERO, transform.position.z - middleOffset);
         GameObject dotZone = Instantiate(dotZonePrefab, pillarMiddle, Quaternion.identity);
         dotZone.GetComponent<PillarDOTController>().setPillar(this);
     }
