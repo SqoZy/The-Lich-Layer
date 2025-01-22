@@ -101,6 +101,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ammoEffectPrefab: {fileID: 1758473627833946668, guid: 9b21333b068a5084ba09535839bee3c8, type: 3}
+  ammoSound: {fileID: 8300000, guid: 2e2e3a86088154247b421f7f63c69184, type: 3}
 --- !u!1 &111632
 GameObject:
   m_ObjectHideFlags: 0
