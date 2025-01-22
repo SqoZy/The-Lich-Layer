@@ -40,7 +40,7 @@ public class SkeletonManager : MobManager
         if (Time.time > attackSpeed + lastShotTime)
         {
             StartCoroutine(AtackAnimation());
-            Instantiate(arrowPrefab, transform.position, Quaternion.identity);
+            Instantiate(arrowPrefab, transform.position + Vector3.up, Quaternion.identity);
 
             lastShotTime = Time.time;
         }
